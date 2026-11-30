@@ -37,6 +37,14 @@ class LegacyUserProvider extends EloquentUserProvider
         }
     }
 
+    public function rehashPasswordIfRequired(Authenticatable $user, array $credentials, bool $force = false)
+    {
+        try {
+            parent::rehashPasswordIfRequired($user, $credentials, $force);
+        } catch (RuntimeException) {
+        }
+    }
+
     protected function isLegacyPasswordHash(string $hashed): bool
     {
         return preg_match('/^\*[0-9a-f]{40}$/i', $hashed) === 1;
