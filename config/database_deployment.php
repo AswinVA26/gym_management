@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\MysqlSslCa;
 use Pdo\Mysql;
 
 /*
@@ -49,9 +50,7 @@ $explicitMysql = (bool) (env('DB_HOST') || env('DB_DATABASE'));
 
 $mysqlHost = (string) (env('DB_HOST') ?: env('MYSQL_ADDON_HOST'));
 
-$mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains($mysqlHost, '.tidbcloud.com')
-    ? '/etc/ssl/certs/ca-certificates.crt'
-    : null);
+$mysqlSslCa = MysqlSslCa::resolve(env('MYSQL_ATTR_SSL_CA'), $mysqlHost);
 
 return [
 

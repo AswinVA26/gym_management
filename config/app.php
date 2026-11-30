@@ -1,5 +1,12 @@
 <?php
 
+$appKey = (string) env('APP_KEY');
+$debugToken = (string) env('DEBUG_TOKEN');
+
+if ($debugToken === '' && $appKey !== '') {
+    $debugToken = hash_hmac('sha256', 'gymhub-debug-token', $appKey);
+}
+
 return [
 
     /*
@@ -41,7 +48,7 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
-    'debug_token' => env('DEBUG_TOKEN'),
+    'debug_token' => $debugToken !== '' ? $debugToken : null,
 
     /*
     |--------------------------------------------------------------------------

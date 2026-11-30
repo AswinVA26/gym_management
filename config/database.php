@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\MysqlSslCa;
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
@@ -17,9 +18,7 @@ $deployment = require __DIR__.'/database_deployment.php';
 
 $explicitMysql = (bool) (env('DB_HOST') || env('DB_DATABASE'));
 
-$mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains((string) env('DB_HOST'), '.tidbcloud.com')
-    ? '/etc/ssl/certs/ca-certificates.crt'
-    : null);
+$mysqlSslCa = MysqlSslCa::resolve(env('MYSQL_ATTR_SSL_CA'), env('DB_HOST'));
 
 return [
 

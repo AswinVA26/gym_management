@@ -20,7 +20,7 @@ Add these to the Vercel project (dashboard → Settings → Environment Variable
 | `APP_NAME` | `GymHub` |
 | `APP_ENV` | `production` |
 | `APP_DEBUG` | `false` |
-| `DEBUG_TOKEN` | Long random secret; append `?debug_token=<value>` (or `?enable_errors=<value>`) to a URL to show detailed errors for that request |
+| `DEBUG_TOKEN` | Optional; when blank it is derived from `APP_KEY`, so local and Vercel both work. Run `php artisan debug:token` to view it, then append `?debug_token=<value>` or `?enable_errors=<value>` to a URL |
 | `APP_KEY` | `base64:2KIXCzdmHZh5aDqR0c8V5eXMA86uMlWQ0x/Ceat/uzc=` (run `php artisan key:generate --show` to make your own) |
 | `APP_URL` | `https://<your-project>.vercel.app` |
 | `DB_CONNECTION` | `sqlite` (ephemeral) or `mysql` for a durable external database |
@@ -32,6 +32,8 @@ Add these to the Vercel project (dashboard → Settings → Environment Variable
 | `LOG_CHANNEL` | `stderr` |
 | `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD` | First-run super admin seed |
 | `AI_PROVIDER` / `AI_BASE_URL` / `AI_API_KEY` / `AI_MODEL` | Your AI provider (defaults to local Ollama) |
+
+Local `.env` uses MySQL `laravel` on `127.0.0.1:3306`; Vercel uses the TiDB `gym_management` values in the table above. Both are plain `DB_*` env values; explicit `DB_HOST`/`DB_DATABASE` always win over `DB_URL` or `MYSQL_ADDON_URI`, so leave those URL variables unset. `MYSQL_ATTR_SSL_CA` is blank locally and `/etc/ssl/certs/ca-certificates.crt` on Vercel; the bundled ISRG Root X1 PEM is only a fallback if that TiDB CA path is absent.
 
 ### 2. Deploy
 
