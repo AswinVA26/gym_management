@@ -29,9 +29,7 @@ return [
     |
     */
 
-    'default' => $deployment['deployed']
-        ? $deployment['connection']
-        : env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION') ?: ($deployment['deployed'] ? $deployment['connection'] : 'sqlite'),
 
     /*
     |--------------------------------------------------------------------------
@@ -58,7 +56,9 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
-        'mysql' => $deployment['deployed'] ? $deployment['credentials'] : [
+        'mysql' => $deployment['deployed'] && ! env('DB_URL') && ! env('DB_HOST') && ! env('DB_DATABASE')
+            ? $deployment['credentials']
+            : [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
