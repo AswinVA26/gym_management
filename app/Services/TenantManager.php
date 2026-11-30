@@ -91,6 +91,7 @@ class TenantManager
                 'prefix_indexes' => true,
                 'strict' => true,
                 'engine' => null,
+                'options' => (array) (config("database.connections.$driver.options") ?: config('database.connections.mysql.options', [])),
             ],
             'sqlite' => [
                 'driver' => 'sqlite',
