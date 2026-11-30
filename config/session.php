@@ -18,7 +18,7 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER') ?: 'database',
+    'driver' => trim((string) env('SESSION_DRIVER')) ?: 'database',
 
     /*
     |--------------------------------------------------------------------------
