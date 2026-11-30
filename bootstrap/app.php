@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\Ability;
+use App\Http\Middleware\EnableDebugForRequest;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\RequireTenant;
 use App\Http\Middleware\SecurityHeaders;
@@ -16,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(EnableDebugForRequest::class);
+
         $middleware->alias([
             'tenant' => TenantSetup::class,
             'role' => EnsureRole::class,

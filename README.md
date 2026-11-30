@@ -20,6 +20,7 @@ Add these to the Vercel project (dashboard → Settings → Environment Variable
 | `APP_NAME` | `GymHub` |
 | `APP_ENV` | `production` |
 | `APP_DEBUG` | `false` |
+| `DEBUG_TOKEN` | Long random secret; append `?debug_token=<value>` (or `?enable_errors=<value>`) to a URL to show detailed errors for that request |
 | `APP_KEY` | `base64:2KIXCzdmHZh5aDqR0c8V5eXMA86uMlWQ0x/Ceat/uzc=` (run `php artisan key:generate --show` to make your own) |
 | `APP_URL` | `https://<your-project>.vercel.app` |
 | `DB_CONNECTION` | `sqlite` (ephemeral) or `mysql` for a durable external database |
