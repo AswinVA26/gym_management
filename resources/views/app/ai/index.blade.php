@@ -78,9 +78,3 @@
 </div>
 
 @endsection
-
-@push('scripts')
-<style>
-    .pre-wrap pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; }
-</style>
-@endpush

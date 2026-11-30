@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Auth\LegacyUserProvider;
 use App\Models\User;
 use App\Services\AiService;
 use App\Services\TenantManager;
 use App\Services\TenantService;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Auth::provider('legacy-eloquent', fn ($app, array $config) => new LegacyUserProvider($app['hash'], $config['model']));
+
         $this->bootGates();
         $this->bootRateLimiters();
     }

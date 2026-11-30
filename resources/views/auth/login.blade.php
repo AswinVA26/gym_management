@@ -8,29 +8,12 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     @include('partials.theme')
-    <style>
-        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0d6efd, #212529); padding: 20px; }
-        .auth-card { max-width: 420px; width: 100%; }
-    </style>
+    @vite(['resources/css/app.css'])
 </head>
 <body class="auth-page">
-    <button type="button" class="btn btn-outline-light border-0 theme-toggle" id="themeToggle" title="Toggle theme" style="position: fixed; top: 16px; right: 16px; z-index: 1050;">
-        <i class="fas fa-moon"></i>
-        <i class="fas fa-sun"></i>
-    </button>
-    <script>
-        (function () {
-            var button = document.getElementById('themeToggle');
-            if (!button) return;
-            button.addEventListener('click', function () {
-                var root = document.documentElement;
-                var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-                root.setAttribute('data-bs-theme', next);
-                try { localStorage.setItem('bs-theme', next); } catch (e) {}
-            });
-        })();
-    </script>
-    <div class="card auth-card border-0 rounded-4 shadow-lg">
+    @include('partials.theme-toggle')
+
+    <div class="card auth-card">
         <div class="card-body p-4 p-md-5">
             <div class="text-center mb-4">
                 <h3 class="mb-1"><i class="fas fa-dumbbell text-primary"></i> {{ config('app.name') }}</h3>
@@ -47,8 +30,13 @@
                         value="{{ old('email') }}" required autofocus>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" required>
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" name="password" id="password" class="form-control" required>
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" name="remember" id="remember" class="form-check-input">
@@ -62,5 +50,27 @@
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            var button = document.querySelector('[data-password-toggle]');
+            if (!button) return;
+
+            var field = button.parentElement.querySelector('input');
+            var icon = button.querySelector('i');
+
+            function setVisible(visible) {
+                field.type = visible ? 'text' : 'password';
+                icon.className = visible ? 'fas fa-eye-slash' : 'fas fa-eye';
+                button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+                button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+                button.title = visible ? 'Hide password' : 'Show password';
+            }
+
+            button.addEventListener('click', function () {
+                setVisible(field.type === 'password');
+            });
+        })();
+    </script>
 </body>
 </html>

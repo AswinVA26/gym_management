@@ -5,7 +5,7 @@
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3">
-        <div class="card p-3">
+        <div class="card stat-card p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small">Total Members</div>
@@ -16,7 +16,7 @@
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card p-3">
+        <div class="card stat-card p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small">Active Memberships</div>
@@ -27,7 +27,7 @@
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card p-3">
+        <div class="card stat-card p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small">Expiring in 30 days</div>
@@ -38,7 +38,7 @@
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card p-3">
+        <div class="card stat-card p-3">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small">Revenue (all time)</div>
@@ -52,7 +52,7 @@
 
 <div class="row g-3 mb-4">
     <div class="col-lg-7">
-        <div class="card p-3">
+        <div class="card stat-card p-3">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <h5 class="mb-0"><i class="fas fa-robot me-2 text-primary"></i>AI Insights</h5>
                 <span class="badge text-bg-secondary" id="ai-insights-badge">loading</span>

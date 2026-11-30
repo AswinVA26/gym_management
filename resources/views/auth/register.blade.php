@@ -8,29 +8,12 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     @include('partials.theme')
-    <style>
-        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0d6efd, #212529); padding: 20px; }
-        .auth-card { max-width: 480px; width: 100%; }
-    </style>
+    @vite(['resources/css/app.css'])
 </head>
 <body class="auth-page">
-    <button type="button" class="btn btn-outline-light border-0 theme-toggle" id="themeToggle" title="Toggle theme" style="position: fixed; top: 16px; right: 16px; z-index: 1050;">
-        <i class="fas fa-moon"></i>
-        <i class="fas fa-sun"></i>
-    </button>
-    <script>
-        (function () {
-            var button = document.getElementById('themeToggle');
-            if (!button) return;
-            button.addEventListener('click', function () {
-                var root = document.documentElement;
-                var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-                root.setAttribute('data-bs-theme', next);
-                try { localStorage.setItem('bs-theme', next); } catch (e) {}
-            });
-        })();
-    </script>
-    <div class="card auth-card border-0 rounded-4 shadow-lg">
+    @include('partials.theme-toggle')
+
+    <div class="card auth-card wide">
         <div class="card-body p-4 p-md-5">
             <div class="text-center mb-4">
                 <h3 class="mb-1"><i class="fas fa-rocket text-primary"></i> Create the platform owner</h3>
