@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Platform;
 
 use App\Http\Controllers\Controller;
 use App\Services\AiService;
+use App\Support\PasswordHash;
 use Illuminate\Http\Request;
 
 class PlatformSettingsController extends Controller
@@ -36,7 +37,8 @@ class PlatformSettingsController extends Controller
         ]);
 
         if (! empty($data['password'])) {
-            $user->update(['password' => $data['password']]);
+            PasswordHash::set($user, $data['password']);
+            $user->save();
         }
 
         return back()->with('flash_success', 'Platform settings updated.');

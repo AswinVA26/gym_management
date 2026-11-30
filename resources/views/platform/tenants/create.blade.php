@@ -52,11 +52,23 @@
             </button>
             <a href="{{ route('platform.tenants.index') }}" class="btn btn-outline-secondary" data-loading-cancel>Cancel</a>
         </div>
-        <div class="alert alert-info mt-3 mb-0 d-none" data-loading-status role="status" aria-live="polite">
-            <i class="fas fa-circle-notch fa-spin me-2"></i>
-            Creating the gym database and tables. This can take a few minutes; please keep this page open.
-        </div>
     </form>
+</div>
+
+<div class="provision-overlay d-none" data-provision-overlay aria-hidden="true">
+    <div class="provision-overlay-card" role="alertdialog" aria-modal="true" aria-labelledby="provision-title" aria-describedby="provision-description">
+        <div class="provision-overlay-icon">
+            <span class="spinner-border spinner-border-lg" aria-hidden="true"></span>
+        </div>
+        <h5 id="provision-title" class="mt-3 mb-2">Provisioning your gym</h5>
+        <p id="provision-description" class="text-muted mb-3">
+            Creating the isolated database, tables, and first admin account.
+        </p>
+        <div class="provision-overlay-note">
+            <i class="fas fa-shield-alt me-2"></i>
+            Keep this page open. Do not refresh, close this tab, or click anything.
+        </div>
+    </div>
 </div>
 
 <script>
@@ -64,12 +76,15 @@
         var form = document.querySelector('[data-submit-loader]');
         if (!form) return;
 
-        form.addEventListener('submit', function () {
+        form.addEventListener('submit', function (event) {
+            if (form.dataset.submitting === '1') {
+                event.preventDefault();
+                return;
+            }
+
             var button = form.querySelector('[data-loading-button]');
             var cancel = form.querySelector('[data-loading-cancel]');
-            var status = form.querySelector('[data-loading-status]');
-
-            if (form.dataset.submitting === '1') return;
+            var overlay = document.querySelector('[data-provision-overlay]');
 
             form.dataset.submitting = '1';
 
@@ -87,9 +102,20 @@
                 cancel.tabIndex = -1;
             }
 
-            if (status) {
-                status.classList.remove('d-none');
+            if (overlay) {
+                overlay.classList.remove('d-none');
+                overlay.setAttribute('aria-hidden', 'false');
             }
+
+            document.body.classList.add('is-provisioning');
+            document.querySelectorAll('.sidebar, .topbar').forEach(function (element) {
+                element.inert = true;
+            });
+
+            window.addEventListener('beforeunload', function (leaveEvent) {
+                leaveEvent.preventDefault();
+                leaveEvent.returnValue = '';
+            });
         });
     })();
 </script>

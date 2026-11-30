@@ -2,6 +2,7 @@
 
 namespace App\Auth;
 
+use App\Support\PasswordHash;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Contracts\Auth\Authenticatable;
 use RuntimeException;
@@ -17,8 +18,8 @@ class LegacyUserProvider extends EloquentUserProvider
             return false;
         }
 
-        if ($this->isLegacyPasswordHash($hashed)) {
-            if (! $this->checkLegacyPasswordHash($plain, $hashed)) {
+        if (PasswordHash::isLegacy($hashed)) {
+            if (! PasswordHash::checkLegacy($plain, $hashed)) {
                 return false;
             }
 
@@ -45,13 +46,4 @@ class LegacyUserProvider extends EloquentUserProvider
         }
     }
 
-    protected function isLegacyPasswordHash(string $hashed): bool
-    {
-        return preg_match('/^\*[0-9a-f]{40}$/i', $hashed) === 1;
-    }
-
-    protected function checkLegacyPasswordHash(string $plain, string $hashed): bool
-    {
-        return hash_equals(strtoupper($hashed), '*'.strtoupper(sha1(sha1($plain, true))));
-    }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\PasswordHash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,13 +35,15 @@ class RegisterController extends Controller
             'password' => ['required', 'string', 'min:10', 'confirmed'],
         ]);
 
-        $user = User::create([
+        $user = new User([
             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => $data['password'],
             'role' => User::ROLE_SUPER_ADMIN,
             'status' => true,
         ]);
+
+        PasswordHash::set($user, $data['password']);
+        $user->save();
 
         Auth::login($user);
         $request->session()->regenerate();

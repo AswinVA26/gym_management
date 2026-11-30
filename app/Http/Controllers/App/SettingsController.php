@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AiService;
 use App\Services\TenantManager;
+use App\Support\PasswordHash;
 use Illuminate\Http\Request;
 
 class SettingsController extends Controller
@@ -49,14 +50,16 @@ class SettingsController extends Controller
             'role' => ['required', 'in:gym_admin,trainer'],
         ]);
 
-        User::create([
+        $staff = new User([
             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => $data['password'],
             'tenant_id' => $tenant->id,
             'role' => $data['role'],
             'status' => true,
         ]);
+
+        PasswordHash::set($staff, $data['password']);
+        $staff->save();
 
         return back()->with('flash_success', 'Staff account created.');
     }
@@ -83,7 +86,8 @@ class SettingsController extends Controller
         ]);
 
         if (! empty($data['password'])) {
-            $user->update(['password' => $data['password']]);
+            PasswordHash::set($user, $data['password']);
+            $user->save();
         }
 
         return back()->with('flash_success', 'Staff account updated.');

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\TenantService;
+use App\Support\PasswordHash;
 use Illuminate\Http\Request;
 
 class TenantController extends Controller
@@ -41,14 +42,16 @@ class TenantController extends Controller
         $tenant = $this->tenants->create($data);
 
         if (! empty($data['admin_email'])) {
-            User::create([
+            $admin = new User([
                 'name' => $data['admin_name'] ?? $data['name'].' Admin',
                 'email' => $data['admin_email'],
-                'password' => $data['admin_password'],
                 'tenant_id' => $tenant->id,
                 'role' => User::ROLE_GYM_ADMIN,
                 'status' => true,
             ]);
+
+            PasswordHash::set($admin, $data['admin_password']);
+            $admin->save();
         }
 
         return redirect()

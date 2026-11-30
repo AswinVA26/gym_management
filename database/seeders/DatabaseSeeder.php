@@ -3,10 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Support\PasswordHash;
 use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -26,13 +26,15 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        User::create([
+        $user = new User([
             'name' => env('ADMIN_NAME', 'Platform Owner'),
             'email' => env('ADMIN_EMAIL', 'owner@gymhub.test'),
-            'password' => Hash::make(env('ADMIN_PASSWORD', 'ChangeMe123!')),
             'role' => User::ROLE_SUPER_ADMIN,
             'status' => true,
             'email_verified_at' => Carbon::now(),
         ]);
+
+        PasswordHash::set($user, env('ADMIN_PASSWORD', 'ChangeMe123!'));
+        $user->save();
     }
 }
