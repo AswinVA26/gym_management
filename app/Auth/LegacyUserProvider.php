@@ -14,7 +14,7 @@ class LegacyUserProvider extends EloquentUserProvider
         $plain = $credentials['password'] ?? null;
         $hashed = $user->getAuthPassword();
 
-        if ($plain === null || $hashed === null) {
+        if (! is_string($plain) || ! is_string($hashed)) {
             return false;
         }
 
@@ -28,6 +28,10 @@ class LegacyUserProvider extends EloquentUserProvider
             } catch (RuntimeException) {
             }
 
+            return true;
+        }
+
+        if (@password_verify($plain, $hashed)) {
             return true;
         }
 
