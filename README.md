@@ -22,7 +22,9 @@ Add these to the Vercel project (dashboard → Settings → Environment Variable
 | `APP_DEBUG` | `false` |
 | `APP_KEY` | `base64:2KIXCzdmHZh5aDqR0c8V5eXMA86uMlWQ0x/Ceat/uzc=` (run `php artisan key:generate --show` to make your own) |
 | `APP_URL` | `https://<your-project>.vercel.app` |
-| `DB_CONNECTION` | `sqlite` |
+| `DB_CONNECTION` | `sqlite` (ephemeral) or `mysql` for a durable external database |
+| `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | Required when `DB_CONNECTION=mysql` |
+| `MYSQL_ATTR_SSL_CA` | `/etc/ssl/certs/ca-certificates.crt` when using TiDB Cloud |
 | `SESSION_DRIVER` | `database` |
 | `CACHE_STORE` | `database` |
 | `QUEUE_CONNECTION` | `sync` |
@@ -41,7 +43,7 @@ For Git integration, import the repo in Vercel and keep `vercel.json` at the pro
 
 ### Notes
 
-- Vercel container filesystems are **not durable**: the SQLite platform database and per-gym tenant files are recreated on each deploy (migrate + super-admin seed run on boot). For durable data, switch `DB_CONNECTION` to an external MySQL/Postgres, move uploads to Vercel Blob, and run migrations in CI instead of at startup.
+- Vercel container filesystems are **not durable**: the SQLite platform database and per-gym tenant files are recreated on each deploy (migrate + super-admin seed run on boot). For durable data at no cost, use [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/) (MySQL-compatible free quota, no credit card): create a cluster, set `DB_CONNECTION=mysql`, `DB_PORT=4000`, the host/user/password/database from the Connect dialog, and `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt`. Tenant `gym_*` databases are created on the same cluster. Move uploads to Vercel Blob and run migrations in CI for production.
 - No background queue worker runs on Vercel; jobs execute in-request (`QUEUE_CONNECTION=sync`).
 
 ## About Laravel

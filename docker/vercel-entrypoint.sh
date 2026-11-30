@@ -34,8 +34,8 @@ php artisan migrate --force --no-interaction \
     || echo "[vercel] ERROR: migrate failed; the database is left empty and" \
        "every page will return 500 until it succeeds." \
        "Check that pdo_mysql is installed in Dockerfile.vercel and that" \
-       "MYSQL_ADDON_* (or the credentials in config/database_deployment.php)" \
-       "point at a reachable MySQL server." >&2
+       "DB_* or MYSQL_ADDON_* point at a reachable MySQL/TiDB server, and" \
+       "MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt for TiDB Cloud." >&2
 
 echo "[vercel] seeding platform super admin" >&2
 php artisan db:seed --force --no-interaction \
