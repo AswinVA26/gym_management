@@ -45,6 +45,10 @@ $marked = count(array_filter($deploymentMarkers, fn ($marker) => (bool) env($mar
 $deployed = $target === 'hosted'
     || ($target === null && (in_array((string) env('APP_ENV'), $hostedEnvironments, true) || $marked));
 
+$mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains((string) env('MYSQL_ADDON_HOST'), '.tidbcloud.com')
+    ? '/etc/ssl/certs/ca-certificates.crt'
+    : null);
+
 return [
 
     /*
@@ -96,7 +100,7 @@ return [
         'strict' => true,
         'engine' => null,
         'options' => extension_loaded('pdo_mysql') ? array_filter([
-            (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+            (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => $mysqlSslCa,
         ]) : [],
     ],
 

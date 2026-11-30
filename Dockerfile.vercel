@@ -31,6 +31,11 @@ RUN npm run build
 FROM dunglas/frankenphp:1-php8.4-bookworm AS runtime
 WORKDIR /app
 
+# ca-certificates lets pdo_mysql verify TiDB Cloud's TLS certificate.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 # pdo_mysql powers the hosted MySQL database on every deployed environment.
 # pdo_sqlite / sqlite3 are kept for the test suite and local tenant files.
 RUN install-php-extensions pdo_mysql pdo_sqlite sqlite3 intl zip
