@@ -22,7 +22,10 @@ class LegacyUserProvider extends EloquentUserProvider
                 return false;
             }
 
-            $user->forceFill(['password' => $plain])->save();
+            try {
+                $user->forceFill(['password' => $plain])->save();
+            } catch (RuntimeException) {
+            }
 
             return true;
         }
