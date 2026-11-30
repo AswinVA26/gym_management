@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="card p-4" style="max-width:720px;">
-    <form method="POST" action="{{ route('platform.tenants.store') }}">
+    <form method="POST" action="{{ route('platform.tenants.store') }}" data-submit-loader>
         @csrf
         <h6 class="mb-3"><i class="fas fa-database me-2 text-primary"></i>Gym &amp; database</h6>
         <div class="row g-3">
@@ -45,11 +45,53 @@
             </div>
         </div>
 
-        <div class="mt-4 d-flex gap-2">
-            <button class="btn btn-primary"><i class="fas fa-rocket me-1"></i> Provision Gym</button>
-            <a href="{{ route('platform.tenants.index') }}" class="btn btn-outline-secondary">Cancel</a>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary" data-loading-button>
+                <span class="btn-label"><i class="fas fa-rocket me-1"></i> Provision Gym</span>
+                <span class="btn-loading d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Provisioning gym...</span>
+            </button>
+            <a href="{{ route('platform.tenants.index') }}" class="btn btn-outline-secondary" data-loading-cancel>Cancel</a>
+        </div>
+        <div class="alert alert-info mt-3 mb-0 d-none" data-loading-status role="status" aria-live="polite">
+            <i class="fas fa-circle-notch fa-spin me-2"></i>
+            Creating the gym database and tables. This can take a few minutes; please keep this page open.
         </div>
     </form>
 </div>
+
+<script>
+    (function () {
+        var form = document.querySelector('[data-submit-loader]');
+        if (!form) return;
+
+        form.addEventListener('submit', function () {
+            var button = form.querySelector('[data-loading-button]');
+            var cancel = form.querySelector('[data-loading-cancel]');
+            var status = form.querySelector('[data-loading-status]');
+
+            if (form.dataset.submitting === '1') return;
+
+            form.dataset.submitting = '1';
+
+            if (button) {
+                button.disabled = true;
+                button.classList.add('is-loading');
+                button.setAttribute('aria-busy', 'true');
+                button.querySelector('.btn-label')?.classList.add('d-none');
+                button.querySelector('.btn-loading')?.classList.remove('d-none');
+            }
+
+            if (cancel) {
+                cancel.classList.add('disabled');
+                cancel.setAttribute('aria-disabled', 'true');
+                cancel.tabIndex = -1;
+            }
+
+            if (status) {
+                status.classList.remove('d-none');
+            }
+        });
+    })();
+</script>
 
 @endsection

@@ -38,7 +38,8 @@ RUN apt-get update \
 
 # pdo_mysql powers the hosted MySQL database on every deployed environment.
 # pdo_sqlite / sqlite3 are kept for the test suite and local tenant files.
-RUN install-php-extensions pdo_mysql pdo_sqlite sqlite3 intl zip
+RUN install-php-extensions pdo_mysql pdo_sqlite sqlite3 intl zip \
+    && printf 'max_execution_time=300\nmemory_limit=512M\n' > /usr/local/etc/php/conf.d/zz-gymhub.ini
 
 # Composer is only kept around to finalize the autoloader after the app is
 # copied in (runs package discovery). It is not needed to serve requests.

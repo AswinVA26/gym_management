@@ -14,7 +14,7 @@
     @include('partials.theme-toggle')
 
     <div class="card auth-card">
-        <div class="card-body p-4 p-md-5">
+        <div class="card-body auth-card-body">
             <div class="text-center mb-4">
                 <h3 class="mb-1"><i class="fas fa-dumbbell text-primary"></i> {{ config('app.name') }}</h3>
                 <p class="text-muted mb-0">Multi-tenant Gym Management</p>
@@ -27,12 +27,12 @@
                 <div class="mb-3">
                     <label class="form-label">Email address</label>
                     <input type="email" name="email" class="form-control @error('email') is-invalid @enderror"
-                        value="{{ old('email') }}" required autofocus>
+                        value="{{ old('email') }}" inputmode="email" autocomplete="username" required autofocus>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Password</label>
                     <div class="password-field">
-                        <input type="password" name="password" id="password" class="form-control" required>
+                        <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" required>
                         <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
                             <i class="fas fa-eye" aria-hidden="true"></i>
                         </button>

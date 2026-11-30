@@ -65,6 +65,12 @@ class TenantService
             'status' => $attributes['status'] ?? 'active',
         ]);
 
+        $previousTimeLimit = (int) ini_get('max_execution_time');
+        $wasLogging = DB::logging();
+
+        @set_time_limit(300);
+        DB::disableQueryLog();
+
         try {
             $this->createDatabase($tenant);
 
@@ -79,6 +85,12 @@ class TenantService
             Log::error('Tenant provisioning failed', ['slug' => $slug, 'error' => $e->getMessage()]);
 
             throw $e;
+        } finally {
+            if ($wasLogging) {
+                DB::enableQueryLog();
+            }
+
+            @set_time_limit($previousTimeLimit);
         }
     }
 

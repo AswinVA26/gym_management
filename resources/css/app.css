@@ -729,6 +729,20 @@ body.sidebar-open .sidebar-backdrop {
     animation: gh-spin 0.75s linear infinite;
 }
 
+.btn-loading {
+    display: inline-flex;
+    align-items: center;
+}
+
+[data-loading-button].is-loading {
+    cursor: progress;
+}
+
+[data-loading-cancel].disabled {
+    pointer-events: none;
+    opacity: 0.55;
+}
+
 .pre-wrap pre {
     color: var(--gh-text);
     font-family: inherit;
@@ -847,8 +861,10 @@ html[data-bs-theme="dark"] .theme-switch-moon {
     display: grid;
     place-items: center;
     min-height: 100vh;
+    min-height: 100svh;
     padding: 24px;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background:
         radial-gradient(1000px 600px at 12% 8%, rgba(99, 102, 241, 0.28), transparent 58%),
         radial-gradient(900px 620px at 90% 95%, rgba(236, 72, 153, 0.18), transparent 60%),
@@ -938,6 +954,10 @@ html[data-bs-theme="dark"] .auth-page {
     max-width: 520px;
 }
 
+.auth-card-body {
+    padding: 2rem;
+}
+
 .auth-card::before {
     content: "";
     position: absolute;
@@ -965,6 +985,84 @@ html[data-bs-theme="dark"] .auth-page {
 .auth-card .form-control,
 .auth-card .form-select {
     background-color: var(--gh-surface-2);
+    font-size: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .auth-page {
+        place-items: start center;
+        padding: 12px;
+    }
+
+    .auth-page::before {
+        top: -80px;
+        left: -70px;
+        width: 240px;
+        height: 240px;
+    }
+
+    .auth-page::after {
+        right: -90px;
+        bottom: -110px;
+        width: 280px;
+        height: 280px;
+    }
+
+    .auth-page .theme-switch {
+        top: 10px;
+        right: 10px;
+    }
+
+    .auth-card {
+        margin: 52px 0 20px;
+        border-radius: 18px;
+    }
+
+    .auth-card-body {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .auth-card h3 {
+        font-size: 1.55rem;
+    }
+
+    .auth-card h3 i {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .auth-card .form-label {
+        font-size: 0.9rem;
+    }
+
+    .auth-card .form-control,
+    .auth-card .form-select {
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .auth-card .form-check {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        gap: 0.5rem;
+    }
+
+    .auth-card .form-check-input {
+        flex: 0 0 auto;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin: 0;
+    }
+
+    .auth-card .form-check-label {
+        font-size: 0.95rem;
+    }
+
+    .auth-card .btn {
+        min-height: 48px;
+    }
 }
 
 @media (max-width: 991.98px) {
