@@ -20,7 +20,7 @@
 
 <div class="sidebar">
     <div class="sidebar-header">
-        <h5 class="mb-0"><i class="fas fa-dumbbell"></i> {{ config('app.name') }}</h5>
+        <h5 class="mb-0"><i class="fas fa-dumbbell text-white"></i> {{ config('app.name') }}</h5>
         @if(auth()->user()->isSuperAdmin())
             <small>Platform Admin</small>
         @endif

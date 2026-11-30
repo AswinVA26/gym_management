@@ -16,7 +16,7 @@
     <div class="card auth-card">
         <div class="card-body auth-card-body">
             <div class="text-center mb-4">
-                <h3 class="mb-1"><i class="fas fa-dumbbell text-primary"></i> {{ config('app.name') }}</h3>
+                <h3 class="mb-1"><i class="fas fa-dumbbell text-white"></i> {{ config('app.name') }}</h3>
                 <p class="text-muted mb-0">Multi-tenant Gym Management</p>
             </div>
 

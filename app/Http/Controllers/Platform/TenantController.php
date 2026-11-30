@@ -89,13 +89,15 @@ class TenantController extends Controller
             ->with('flash_success', "Gym \"{$name}\" and its database were permanently removed.");
     }
 
-    public function switchTo(Tenant $tenant)
+    public function switchTo(Request $request, Tenant $tenant)
     {
         abort_unless($tenant->isActive(), 403, 'This gym is suspended.');
 
-        session(['tenant_override' => $tenant->id]);
+        $request->session()->put('tenant_override', $tenant->id);
+        $request->session()->save();
 
-        return redirect()->route('app.dashboard');
+        return redirect()->route('app.dashboard')
+            ->with('flash_success', "Now managing \"{$tenant->name}\".");
     }
 
     public function leave()

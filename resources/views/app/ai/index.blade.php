@@ -27,7 +27,7 @@
     <div class="col-lg-7">
         <div class="card p-3">
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <h5 class="mb-0"><i class="fas fa-dumbbell me-2 text-primary"></i>Workout Plan Generator</h5>
+                <h5 class="mb-0"><i class="fas fa-dumbbell me-2 text-white"></i>Workout Plan Generator</h5>
                 <span class="badge text-bg-primary">{{ $aiProviderLabel }}</span>
             </div>
             <div data-react-widget="AiWorkoutPlanGenerator" data-props="{{ $aiProps }}"></div>

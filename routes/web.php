@@ -47,7 +47,7 @@ Route::prefix('platform')
         Route::put('tenants/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
         Route::delete('tenants/{tenant}', [TenantController::class, 'destroy'])->name('tenants.destroy');
 
-        Route::post('tenants/{tenant}/switch', [TenantController::class, 'switchTo'])->name('tenants.switch');
+        Route::match(['get', 'post'], 'tenants/{tenant}/switch', [TenantController::class, 'switchTo'])->name('tenants.switch');
         Route::post('tenants/{tenant}/toggle', [TenantController::class, 'toggle'])->name('tenants.toggle');
         Route::post('tenants/leave', [TenantController::class, 'leave'])->name('tenants.leave');
 
