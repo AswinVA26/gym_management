@@ -45,7 +45,11 @@ $marked = count(array_filter($deploymentMarkers, fn ($marker) => (bool) env($mar
 $deployed = $target === 'hosted'
     || ($target === null && (in_array((string) env('APP_ENV'), $hostedEnvironments, true) || $marked));
 
-$mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains((string) env('MYSQL_ADDON_HOST'), '.tidbcloud.com')
+$explicitMysql = (bool) (env('DB_HOST') || env('DB_DATABASE'));
+
+$mysqlHost = (string) (env('DB_HOST') ?: env('MYSQL_ADDON_HOST'));
+
+$mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains($mysqlHost, '.tidbcloud.com')
     ? '/etc/ssl/certs/ca-certificates.crt'
     : null);
 
@@ -86,12 +90,12 @@ return [
 
     'credentials' => [
         'driver' => 'mysql',
-        'url' => env('MYSQL_ADDON_URI') ?: null,
-        'host' => env('MYSQL_ADDON_HOST') ?: 'b2mc2djajez7bbhmhno4-mysql.services.clever-cloud.com',
-        'port' => env('MYSQL_ADDON_PORT') ?: '3306',
-        'database' => env('MYSQL_ADDON_DB') ?: 'b2mc2djajez7bbhmhno4',
-        'username' => env('MYSQL_ADDON_USER') ?: 'ulvgbcilpd0crlwl',
-        'password' => env('MYSQL_ADDON_PASSWORD') ?: 'GlUagzy0b0P4bETbYQ5c',
+        'url' => $explicitMysql ? null : (env('MYSQL_ADDON_URI') ?: null),
+        'host' => env('DB_HOST') ?: env('MYSQL_ADDON_HOST') ?: '',
+        'port' => env('DB_PORT') ?: env('MYSQL_ADDON_PORT') ?: '3306',
+        'database' => env('DB_DATABASE') ?: env('MYSQL_ADDON_DB') ?: '',
+        'username' => env('DB_USERNAME') ?: env('MYSQL_ADDON_USER') ?: '',
+        'password' => env('DB_PASSWORD') ?: env('MYSQL_ADDON_PASSWORD') ?: '',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',

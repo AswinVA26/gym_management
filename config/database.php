@@ -15,6 +15,8 @@ use Pdo\Mysql;
 
 $deployment = require __DIR__.'/database_deployment.php';
 
+$explicitMysql = (bool) (env('DB_HOST') || env('DB_DATABASE'));
+
 $mysqlSslCa = env('MYSQL_ATTR_SSL_CA') ?: (str_contains((string) env('DB_HOST'), '.tidbcloud.com')
     ? '/etc/ssl/certs/ca-certificates.crt'
     : null);
@@ -60,11 +62,11 @@ return [
             'transaction_mode' => 'DEFERRED',
         ],
 
-        'mysql' => $deployment['deployed'] && ! env('DB_URL') && ! env('DB_HOST') && ! env('DB_DATABASE')
+        'mysql' => $deployment['deployed'] && ! $explicitMysql && ! env('DB_URL')
             ? $deployment['credentials']
             : [
             'driver' => 'mysql',
-            'url' => env('DB_URL'),
+            'url' => $explicitMysql ? null : env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'insert'),
