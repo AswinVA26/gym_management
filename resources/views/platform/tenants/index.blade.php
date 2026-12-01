@@ -33,7 +33,7 @@
     <div class="table-responsive">
         <table class="table table-hover align-middle">
             <thead>
-                <tr><th>Gym</th><th>Slug / DB</th><th>Staff</th><th>Status</th><th></th></tr>
+                <tr><th>Gym</th><th>Slug / DB</th><th>Staff</th><th>Status</th><th class="text-end">Actions</th></tr>
             </thead>
             <tbody>
                 @forelse($gyms as $gym)
