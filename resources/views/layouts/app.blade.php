@@ -177,6 +177,7 @@
         });
     })();
 </script>
+@include('partials.password-toggle-script')
 @stack('scripts')
 
 </body>

@@ -63,11 +63,21 @@
                 </div>
                 <div class="mb-3">
                     <label for="password" class="form-label">New password <span class="text-muted">(min 10, leave blank to keep current)</span></label>
-                    <input type="password" id="password" name="password" class="form-control" minlength="10">
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" class="form-control" minlength="10">
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="mb-3">
                     <label for="password_confirmation" class="form-label">Confirm new password</label>
-                    <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" minlength="10">
+                    <div class="password-field">
+                        <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" minlength="10">
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <button class="btn btn-primary">Save changes</button>
             </form>

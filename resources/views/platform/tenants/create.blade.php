@@ -255,26 +255,6 @@
             });
         });
     })();
-
-    (function () {
-        var button = document.querySelector('[data-password-toggle]');
-        if (!button) return;
-
-        var field = button.parentElement.querySelector('input');
-        var icon = button.querySelector('i');
-
-        function setVisible(visible) {
-            field.type = visible ? 'text' : 'password';
-            icon.className = visible ? 'fas fa-eye-slash' : 'fas fa-eye';
-            button.setAttribute('aria-pressed', visible ? 'true' : 'false');
-            button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
-            button.title = visible ? 'Hide password' : 'Show password';
-        }
-
-        button.addEventListener('click', function () {
-            setVisible(field.type === 'password');
-        });
-    })();
 </script>
 
 @endsection

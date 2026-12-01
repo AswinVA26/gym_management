@@ -114,7 +114,12 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label" for="add-staff-password">Password</label>
-                            <input type="password" id="add-staff-password" name="password" class="form-control" minlength="10" required>
+                            <div class="password-field">
+                                <input type="password" id="add-staff-password" name="password" class="form-control" minlength="10" required>
+                                <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
                             <div class="form-text">Minimum 10 characters.</div>
                         </div>
                         <div class="col-12">
@@ -171,7 +176,12 @@
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label" for="edit-staff-password-{{ $staffUser->id }}">New password <span class="text-muted">(optional)</span></label>
-                                    <input type="password" id="edit-staff-password-{{ $staffUser->id }}" name="password" class="form-control" minlength="10">
+                                    <div class="password-field">
+                                        <input type="password" id="edit-staff-password-{{ $staffUser->id }}" name="password" class="form-control" minlength="10">
+                                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                                            <i class="fas fa-eye" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
                                     <div class="form-text">Leave blank to keep the current password. Minimum 10 characters.</div>
                                 </div>
                                 <div class="col-12">

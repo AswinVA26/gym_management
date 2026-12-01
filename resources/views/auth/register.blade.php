@@ -33,16 +33,27 @@
                     <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Password (min 10 characters)</label>
-                    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                    <label class="form-label" for="register-password">Password (min 10 characters)</label>
+                    <div class="password-field">
+                        <input type="password" id="register-password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Confirm password</label>
-                    <input type="password" name="password_confirmation" class="form-control" required>
+                    <label class="form-label" for="register-password-confirmation">Confirm password</label>
+                    <div class="password-field">
+                        <input type="password" id="register-password-confirmation" name="password_confirmation" class="form-control" required>
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
                 <button class="btn btn-primary w-100 py-2">Create platform account</button>
             </form>
         </div>
     </div>
+    @include('partials.password-toggle-script')
 </body>
 </html>
