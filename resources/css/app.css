@@ -473,6 +473,31 @@ body.sidebar-open .sidebar-backdrop {
     transform: none;
 }
 
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    line-height: 1;
+    border-radius: var(--gh-radius-sm);
+}
+
+.btn-sm.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+}
+
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
 .btn-primary {
     --bs-btn-bg: var(--gh-brand);
     --bs-btn-border-color: var(--gh-brand);
@@ -795,6 +820,123 @@ body.is-provisioning {
     color: var(--gh-muted);
     font-size: 0.875rem;
     line-height: 1.5;
+}
+
+.provision-percent {
+    font-size: 2.4rem;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--gh-brand-strong);
+    font-variant-numeric: tabular-nums;
+}
+
+.provision-progress {
+    margin-top: 18px;
+}
+
+.provision-progress-track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--gh-surface-2);
+    box-shadow: inset 0 1px 3px rgba(19, 24, 48, 0.12);
+}
+
+.provision-progress-bar {
+    position: relative;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--gh-brand), var(--gh-brand-2) 55%, var(--gh-accent));
+    transition: width 400ms var(--gh-ease-out);
+}
+
+.provision-progress-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: translateX(-100%);
+    animation: gh-progress-shine 1.4s linear infinite;
+}
+
+.provision-steps {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.provision-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    color: var(--gh-muted);
+    background: var(--gh-surface-2);
+    border: 1px solid transparent;
+    border-radius: var(--gh-radius-sm);
+    transition: color var(--gh-fast) var(--gh-ease), background-color var(--gh-fast) var(--gh-ease), border-color var(--gh-fast) var(--gh-ease);
+}
+
+.provision-step-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+    color: var(--gh-muted);
+    border-radius: 50%;
+    background: var(--gh-surface);
+    box-shadow: inset 0 0 0 1px var(--gh-border-strong);
+    transition: color var(--gh-fast) var(--gh-ease), background-color var(--gh-fast) var(--gh-ease), box-shadow var(--gh-fast) var(--gh-ease);
+}
+
+.provision-step.is-active {
+    color: var(--gh-text);
+    background: color-mix(in srgb, var(--gh-brand) 7%, var(--gh-surface));
+    border-color: color-mix(in srgb, var(--gh-brand) 24%, transparent);
+}
+
+.provision-step.is-active .provision-step-icon {
+    color: var(--gh-brand);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gh-brand) 40%, transparent);
+}
+
+.provision-step.is-done {
+    color: var(--gh-text);
+}
+
+.provision-step.is-done .provision-step-icon {
+    color: #fff;
+    background: var(--gh-success);
+    box-shadow: none;
+}
+
+@keyframes gh-progress-shine {
+    to { transform: translateX(100%); }
+}
+
+.modal-content {
+    border: 1px solid var(--gh-border);
+    border-radius: var(--gh-radius);
+    background: var(--gh-surface);
+    box-shadow: var(--gh-shadow-lg);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--gh-border);
+}
+
+.modal-title {
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .pre-wrap pre {

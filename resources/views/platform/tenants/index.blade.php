@@ -46,22 +46,32 @@
                         <td>{{ $gym->users_count }}</td>
                         <td><span class="badge bg-{{ $gym->status === 'active' ? 'success' : 'danger' }}">{{ ucfirst($gym->status) }}</span></td>
                         <td class="text-end">
-                            <div class="d-flex gap-2 justify-content-end">
+                            <div class="action-group">
                                 @if($gym->status === 'active')
                                     <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}">
                                         @csrf
-                                        <button class="btn btn-sm btn-primary"><i class="fas fa-eye me-1"></i> Manage</button>
+                                        <button type="submit" class="btn btn-sm btn-icon btn-primary" data-tooltip="Manage gym" aria-label="Manage gym">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
                                     </form>
                                 @endif
-                                <a href="{{ route('platform.tenants.edit', $gym) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                <a href="{{ route('platform.tenants.edit', $gym) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit gym" aria-label="Edit gym">
+                                    <i class="fas fa-pen"></i>
+                                </a>
                                 <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}">
                                     @csrf
-                                    <button class="btn btn-sm btn-outline-warning">{{ $gym->status === 'active' ? 'Suspend' : 'Activate' }}</button>
+                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-warning"
+                                        data-tooltip="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}"
+                                        aria-label="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}">
+                                        <i class="fas {{ $gym->status === 'active' ? 'fa-pause' : 'fa-play' }}"></i>
+                                    </button>
                                 </form>
                                 <form method="POST" action="{{ route('platform.tenants.destroy', $gym) }}"
                                     onsubmit="return confirm('PERMANENTLY delete this gym and its entire database? This cannot be undone.');">
                                     @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete gym" aria-label="Delete gym">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
                                 </form>
                             </div>
                         </td>

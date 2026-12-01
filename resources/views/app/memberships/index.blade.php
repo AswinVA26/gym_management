@@ -36,13 +36,19 @@
                             <span class="badge {{ $mBadge[$membership->status] }}">{{ ucfirst($membership->status) }}</span>
                         </td>
                         <td class="text-end">
-                            <a href="{{ route('app.memberships.show', $membership) }}" class="btn btn-sm btn-outline-primary">View</a>
-                            @if($membership->status === 'active')
-                                <form method="POST" action="{{ route('app.memberships.cancel', $membership) }}" class="d-inline">
-                                    @csrf
-                                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this membership?');">Cancel</button>
-                                </form>
-                            @endif
+                            <div class="action-group">
+                                <a href="{{ route('app.memberships.show', $membership) }}" class="btn btn-sm btn-icon btn-outline-primary" data-tooltip="View membership" aria-label="View membership">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                @if($membership->status === 'active')
+                                    <form method="POST" action="{{ route('app.memberships.cancel', $membership) }}">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Cancel membership" aria-label="Cancel membership" onclick="return confirm('Cancel this membership?');">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @empty

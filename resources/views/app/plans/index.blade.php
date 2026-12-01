@@ -24,12 +24,18 @@
                     <p class="text-muted small">{{ $plan->description }}</p>
                 @endif
                 <div class="text-muted small mb-3">{{ $plan->memberships_count }} membership(s)</div>
-                <div class="mt-auto d-flex gap-2">
-                    <a href="{{ route('app.plans.edit', $plan) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                    <a href="{{ route('app.memberships.create') }}" class="btn btn-sm btn-outline-primary">Sell</a>
+                <div class="mt-auto d-flex gap-2 align-items-center">
+                    <a href="{{ route('app.memberships.create') }}" class="btn btn-sm btn-outline-primary" data-tooltip="Sell this plan" aria-label="Sell this plan">
+                        <i class="fas fa-cart-shopping"></i>
+                    </a>
+                    <a href="{{ route('app.plans.edit', $plan) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit plan" aria-label="Edit plan">
+                        <i class="fas fa-pen"></i>
+                    </a>
                     <form method="POST" action="{{ route('app.plans.destroy', $plan) }}" class="ms-auto" onsubmit="return confirm('Delete this plan?');">
                         @csrf @method('DELETE')
-                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete plan" aria-label="Delete plan">
+                            <i class="fas fa-trash"></i>
+                        </button>
                     </form>
                 </div>
             </div>

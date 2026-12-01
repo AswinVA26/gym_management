@@ -43,9 +43,11 @@
                         <td><span class="badge text-bg-secondary">{{ ucfirst($payment->method) }}</span></td>
                         <td class="text-success fw-semibold">₹{{ number_format($payment->amount, 2) }}</td>
                         <td class="text-end">
-                            <form method="POST" action="{{ route('app.payments.destroy', $payment) }}" class="d-inline" onsubmit="return confirm('Remove this payment?');">
+                            <form method="POST" action="{{ route('app.payments.destroy', $payment) }}" onsubmit="return confirm('Remove this payment?');">
                                 @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete payment" aria-label="Delete payment">
+                                    <i class="fas fa-trash"></i>
+                                </button>
                             </form>
                         </td>
                     </tr>

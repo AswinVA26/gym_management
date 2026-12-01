@@ -38,16 +38,24 @@
                         <td>{{ $record->durationMinutes() !== null ? $record->durationMinutes().' min' : '—' }}</td>
                         <td>{{ $record->note ?? '—' }}</td>
                         <td class="text-end">
-                            @if(! $record->check_out)
-                                <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#checkout-{{ $record->id }}">
-                                    <i class="fas fa-clock me-1"></i> Check-out
-                                </button>
-                            @endif
-                            <a href="{{ route('app.attendance.edit', $record) }}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> Edit</a>
-                            <form method="POST" action="{{ route('app.attendance.destroy', $record) }}" class="d-inline" onsubmit="return confirm('Remove this record?');">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-outline-danger">Delete</button>
-                            </form>
+                            <div class="action-group">
+                                @if(! $record->check_out)
+                                    <button type="button" class="btn btn-sm btn-icon btn-outline-success"
+                                        data-bs-toggle="modal" data-bs-target="#checkout-{{ $record->id }}"
+                                        data-tooltip="Check out member" aria-label="Check out member">
+                                        <i class="fas fa-clock"></i>
+                                    </button>
+                                @endif
+                                <a href="{{ route('app.attendance.edit', $record) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit attendance" aria-label="Edit attendance">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <form method="POST" action="{{ route('app.attendance.destroy', $record) }}" onsubmit="return confirm('Remove this record?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete record" aria-label="Delete record">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

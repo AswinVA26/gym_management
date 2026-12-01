@@ -54,9 +54,18 @@ class TenantController extends Controller
             $admin->save();
         }
 
+        $message = "Gym \"{$tenant->name}\" provisioned with its own isolated database.";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $message,
+                'redirect' => route('platform.tenants.index'),
+            ]);
+        }
+
         return redirect()
             ->route('platform.tenants.index')
-            ->with('flash_success', "Gym \"{$tenant->name}\" provisioned with its own isolated database.");
+            ->with('flash_success', $message);
     }
 
     public function edit(Tenant $tenant)

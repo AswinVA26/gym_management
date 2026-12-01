@@ -6,7 +6,9 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="mb-0"><i class="fas fa-user me-2 text-primary"></i>{{ $member->name }}</h5>
     <div class="d-flex gap-2">
-        <a href="{{ route('app.members.edit', $member) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+        <a href="{{ route('app.members.edit', $member) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit member" aria-label="Edit member">
+            <i class="fas fa-pen"></i>
+        </a>
         <a href="{{ route('app.ai.index') }}?member={{ $member->id }}" class="btn btn-sm btn-outline-primary"><i class="fas fa-robot me-1"></i> Generate workout</a>
     </div>
 </div>

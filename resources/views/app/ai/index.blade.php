@@ -61,7 +61,9 @@
                         </td>
                         <td>{{ $plan->created_at?->format('d M Y H:i') }}</td>
                         <td class="text-end">
-                            <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#plan-{{ $plan->id }}">Preview</button>
+                            <button class="btn btn-sm btn-icon btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#plan-{{ $plan->id }}" data-tooltip="Preview plan" aria-label="Preview plan">
+                                <i class="fas fa-eye"></i>
+                            </button>
                         </td>
                     </tr>
                     <tr class="collapse" id="plan-{{ $plan->id }}">

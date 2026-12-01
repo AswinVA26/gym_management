@@ -5,7 +5,9 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="mb-0"><i class="fas fa-user-tie me-2 text-primary"></i>{{ $trainer->name }}</h5>
-    <a href="{{ route('app.trainers.edit', $trainer) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+    <a href="{{ route('app.trainers.edit', $trainer) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit trainer" aria-label="Edit trainer">
+        <i class="fas fa-pen"></i>
+    </a>
 </div>
 
 <div class="row g-3">
@@ -34,7 +36,11 @@
                                 <td class="text-muted small">{{ $member->member_code }}</td>
                                 <td>{{ $member->name }}</td>
                                 <td>{{ $member->phone }}</td>
-                                <td class="text-end"><a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+                                <td class="text-end">
+                                    <a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-icon btn-outline-primary" data-tooltip="View member" aria-label="View member">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr><td colspan="4" class="text-center text-muted py-3">No members assigned.</td></tr>

@@ -6,8 +6,12 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="mb-0">{{ $membership->member->name }} <span class="text-muted fs-6">/ {{ $membership->plan?->plan_name }}</span></h5>
     <div class="d-flex gap-2">
-        <a href="{{ route('app.memberships.edit', $membership) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-        <a href="{{ route('app.payments.create') }}?membership={{ $membership->id }}" class="btn btn-sm btn-outline-success">Record Payment</a>
+        <a href="{{ route('app.memberships.edit', $membership) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit membership" aria-label="Edit membership">
+            <i class="fas fa-pen"></i>
+        </a>
+        <a href="{{ route('app.payments.create') }}?membership={{ $membership->id }}" class="btn btn-sm btn-icon btn-outline-success" data-tooltip="Record payment" aria-label="Record payment">
+            <i class="fas fa-money-bill-wave"></i>
+        </a>
     </div>
 </div>
 
@@ -45,9 +49,11 @@
                                 <td>{{ ucfirst($payment->method) }}</td>
                                 <td>₹{{ number_format($payment->amount, 2) }}</td>
                                 <td class="text-end">
-                                    <form method="POST" action="{{ route('app.payments.destroy', $payment) }}" class="d-inline" onsubmit="return confirm('Remove payment?');">
+                                    <form method="POST" action="{{ route('app.payments.destroy', $payment) }}" onsubmit="return confirm('Remove payment?');">
                                         @csrf @method('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete payment" aria-label="Delete payment">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
                                     </form>
                                 </td>
                             </tr>

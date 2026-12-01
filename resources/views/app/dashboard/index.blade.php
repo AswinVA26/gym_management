@@ -69,7 +69,9 @@
                         <strong>{{ $member->name }}</strong>
                         <div class="text-muted small">{{ $member->member_code }} · {{ $member->trainer?->name ?? 'No trainer' }}</div>
                     </div>
-                    <a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-outline-primary">View</a>
+                    <a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-icon btn-outline-primary" data-tooltip="View member" aria-label="View member">
+                        <i class="fas fa-eye"></i>
+                    </a>
                 </div>
             @empty
                 <p class="text-muted mb-0">No members yet. <a href="{{ route('app.members.create') }}">Add your first member</a>.</p>
@@ -94,7 +96,9 @@
                                 <td>{{ $membership->plan->plan_name }}</td>
                                 <td>{{ $membership->end_date->format('d M Y') }}</td>
                                 <td class="text-end">
-                                    <a href="{{ route('app.memberships.edit', $membership) }}" class="btn btn-sm btn-outline-success">Renew</a>
+                                    <a href="{{ route('app.memberships.edit', $membership) }}" class="btn btn-sm btn-icon btn-outline-success" data-tooltip="Renew membership" aria-label="Renew membership">
+                                        <i class="fas fa-rotate"></i>
+                                    </a>
                                 </td>
                             </tr>
                         @empty

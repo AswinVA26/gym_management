@@ -51,7 +51,7 @@ class AttendanceController extends Controller
 
         Attendance::create([
             'member_id' => $data['member_id'],
-            'check_in' => $data['check_in'] ? Carbon::parse($data['check_in']) : now(),
+            'check_in' => ! empty($data['check_in']) ? Carbon::parse($data['check_in']) : now(),
             'note' => $data['note'] ?? null,
         ]);
 
@@ -112,10 +112,10 @@ class AttendanceController extends Controller
         }
 
         $data = $request->validate([
-            'check_out' => ['required', 'date'],
+            'check_out' => ['nullable', 'date'],
         ]);
 
-        $checkOut = Carbon::parse($data['check_out']);
+        $checkOut = ! empty($data['check_out']) ? Carbon::parse($data['check_out']) : now();
 
         abort_if($attendance->check_in !== null && $checkOut->lt($attendance->check_in), 422, 'Check-out cannot be before check-in.');
 

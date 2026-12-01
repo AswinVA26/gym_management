@@ -142,6 +142,20 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script>
     (function () {
+        if (!window.bootstrap) return;
+        document.querySelectorAll('[data-bs-toggle="tooltip"], [data-tooltip]').forEach(function (element) {
+            if (bootstrap.Tooltip.getInstance(element)) return;
+            var custom = element.getAttribute('data-tooltip');
+            new bootstrap.Tooltip(element, {
+                container: 'body',
+                trigger: 'hover focus',
+                title: custom || element.getAttribute('title') || '',
+            });
+        });
+    })();
+</script>
+<script>
+    (function () {
         var toggle = document.querySelector('.sidebar-toggle');
         var backdrop = document.getElementById('sidebarBackdrop');
         if (!toggle || !backdrop) return;

@@ -37,13 +37,21 @@
                             <span class="badge {{ $badge[$member->status] }}">{{ ucfirst($member->status) }}</span>
                         </td>
                         <td class="text-end">
-                            <a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-outline-primary">View</a>
-                            <a href="{{ route('app.members.edit', $member) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                            <form method="POST" action="{{ route('app.members.destroy', $member) }}" class="d-inline"
-                                onsubmit="return confirm('Delete this member and all their records?');">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-outline-danger">Delete</button>
-                            </form>
+                            <div class="action-group">
+                                <a href="{{ route('app.members.show', $member) }}" class="btn btn-sm btn-icon btn-outline-primary" data-tooltip="View member" aria-label="View member">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ route('app.members.edit', $member) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit member" aria-label="Edit member">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <form method="POST" action="{{ route('app.members.destroy', $member) }}"
+                                    onsubmit="return confirm('Delete this member and all their records?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete member" aria-label="Delete member">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty
