@@ -3,86 +3,350 @@
 @section('title', 'Gyms (Platform)')
 @section('content')
 
-<div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3">
-        <div class="card p-3">
-            <div class="text-muted small">Total gyms</div>
-            <h3 class="mb-0">{{ $gyms->total() }}</h3>
+@php
+    $totalGyms = $gyms->total();
+    $activeGyms = $gyms->where('status', 'active')->count();
+    $suspendedGyms = $gyms->where('status', 'suspended')->count();
+    $statusTotal = $activeGyms + $suspendedGyms;
+@endphp
+
+<style>
+    /* Compact KPI Cards */
+    .gh-kpi-card {
+        height: 145px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+        overflow: hidden;
+    }
+
+    .gh-kpi-card .gh-kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .gh-kpi-card .gh-kpi-val {
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-top: 12px;
+    }
+
+    .gh-kpi-card .gh-kpi-meta {
+        font-size: 12px;
+        color: var(--bs-secondary-color, #64748b);
+        margin-top: auto;
+    }
+
+    /* Status Mix Doughnut */
+    .gh-status-chart {
+        position: relative;
+        width: 100%;
+        max-width: 110px;
+        height: 85px;
+        margin: auto;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .gh-status-chart canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .gh-chart-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .gh-chart-number {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .gh-chart-label {
+        font-size: 9px;
+        color: var(--bs-secondary-color, #64748b);
+    }
+
+    @media (max-width: 575.98px) {
+        .gh-kpi-card {
+            height: 135px;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="card mb-4" style="padding: 18px 20px;">
+    <div class="gh-bento-head d-flex justify-content-between align-items-center">
+        <div>
+            <p class="gh-eyebrow mb-1">Platform</p>
+            <h2 class="gh-page-title mb-1">Gyms</h2>
+            <p class="gh-subtitle mb-0">Manage tenants, status, and quick actions.</p>
         </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card p-3">
-            <div class="text-muted small">Active gyms</div>
-            <h3 class="mb-0 text-success">{{ $gyms->where('status', 'active')->count() }}</h3>
-        </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card p-3">
-            <div class="text-muted small">Suspended</div>
-            <h3 class="mb-0 text-danger">{{ $gyms->where('status', 'suspended')->count() }}</h3>
-        </div>
-    </div>
-    <div class="col-6 col-lg-3">
-        <div class="card p-3 d-flex align-items-center justify-content-center">
-            <a href="{{ route('platform.tenants.create') }}" class="btn btn-primary w-100"><i class="fas fa-plus me-1"></i> New Gym</a>
+
+        <div class="gh-head-actions">
+            <a href="{{ route('platform.tenants.create') }}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>New Gym
+            </a>
         </div>
     </div>
 </div>
 
-<div class="card p-3">
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+
+    <!-- Total Gyms -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card gh-kpi-card">
+            <div class="gh-kpi-top">
+                <span class="gh-kpi-label">Total gyms</span>
+                <span class="gh-kpi-ic text-primary">
+                    <i class="fas fa-building"></i>
+                </span>
+            </div>
+
+            <div class="gh-kpi-val">
+                {{ number_format($totalGyms) }}
+            </div>
+
+            <div class="gh-kpi-meta">All registered tenants</div>
+        </div>
+    </div>
+
+    <!-- Active Gyms -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card gh-kpi-card">
+            <div class="gh-kpi-top">
+                <span class="gh-kpi-label">Active</span>
+                <span class="gh-kpi-ic text-success">
+                    <i class="fas fa-circle-check"></i>
+                </span>
+            </div>
+
+            <div class="gh-kpi-val text-success">
+                {{ number_format($activeGyms) }}
+            </div>
+
+            <div class="gh-kpi-meta">On this page</div>
+        </div>
+    </div>
+
+    <!-- Suspended Gyms -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card gh-kpi-card">
+            <div class="gh-kpi-top">
+                <span class="gh-kpi-label">Suspended</span>
+                <span class="gh-kpi-ic text-danger">
+                    <i class="fas fa-ban"></i>
+                </span>
+            </div>
+
+            <div class="gh-kpi-val text-danger">
+                {{ number_format($suspendedGyms) }}
+            </div>
+
+            <div class="gh-kpi-meta">On this page</div>
+        </div>
+    </div>
+
+    <!-- Status Mix -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card gh-kpi-card">
+            <div class="gh-kpi-top">
+                <span class="gh-kpi-label">Status mix</span>
+                <span class="gh-kpi-ic text-primary">
+                    <i class="fas fa-chart-pie"></i>
+                </span>
+            </div>
+
+            <div class="gh-status-chart">
+                <canvas id="gymStatusChart"
+                    aria-label="Gym status chart"
+                    role="img"></canvas>
+
+                <div class="gh-chart-center">
+                    <span class="gh-chart-number">
+                        {{ number_format($statusTotal) }}
+                    </span>
+                    <span class="gh-chart-label">Total gyms</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- All Gyms Table -->
+<div class="card" style="padding: 16px;">
+    <div class="gh-card-head">
+        <div>
+            <h5 class="gh-card-title mb-2">All gyms</h5>
+        </div>
+    </div>
+
     <div class="table-responsive">
-        <table class="table table-hover align-middle">
+        <table class="table table-hover align-middle gh-table">
             <thead>
-                <tr><th>Gym</th><th>Slug / DB</th><th>Staff</th><th>Status</th><th class="text-end">Actions</th></tr>
+                <tr>
+                    <th>Gym</th>
+                    <th>Slug / DB</th>
+                    <th>Staff</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
             </thead>
+
             <tbody>
                 @forelse($gyms as $gym)
                     <tr>
-                        <td><strong>{{ $gym->name }}</strong><br><span class="text-muted small">{{ $gym->domain ?? '—' }}</span></td>
+                        <td>
+                            <div class="gh-list-title">{{ $gym->name }}</div>
+                            <div class="text-muted small">
+                                {{ $gym->domain ?? '—' }}
+                            </div>
+                        </td>
+
                         <td>
                             <code>{{ $gym->slug }}</code><br>
-                            <span class="text-muted small"><code>{{ in_array(config('database.default'), ['sqlite']) ? basename($gym->db_name) : $gym->db_name }}</code></span>
+                            <span class="text-muted small">
+                                <code>{{ in_array(config('database.default'), ['sqlite']) ? basename($gym->db_name) : $gym->db_name }}</code>
+                            </span>
                         </td>
+
                         <td>{{ $gym->users_count }}</td>
-                        <td><span class="badge bg-{{ $gym->status === 'active' ? 'success' : 'danger' }}">{{ ucfirst($gym->status) }}</span></td>
+
+                        <td>
+                            <span class="badge bg-{{ $gym->status === 'active' ? 'success' : 'danger' }}">
+                                {{ ucfirst($gym->status) }}
+                            </span>
+                        </td>
+
                         <td class="text-end">
-                            <div class="action-group">
+                            <div class="action-group justify-content-end">
+
                                 @if($gym->status === 'active')
                                     <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-icon btn-primary" data-tooltip="Manage gym" aria-label="Manage gym">
+                                        <button type="submit"
+                                            class="btn btn-sm btn-icon btn-primary"
+                                            data-tooltip="Manage gym"
+                                            aria-label="Manage gym">
                                             <i class="fas fa-eye"></i>
                                         </button>
                                     </form>
                                 @endif
-                                <a href="{{ route('platform.tenants.edit', $gym) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit gym" aria-label="Edit gym">
+
+                                <a href="{{ route('platform.tenants.edit', $gym) }}"
+                                    class="btn btn-sm btn-icon btn-outline-secondary"
+                                    data-tooltip="Edit gym"
+                                    aria-label="Edit gym">
                                     <i class="fas fa-pen"></i>
                                 </a>
+
                                 <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}">
                                     @csrf
-                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-warning"
+                                    <button type="submit"
+                                        class="btn btn-sm btn-icon btn-outline-warning"
                                         data-tooltip="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}"
                                         aria-label="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}">
                                         <i class="fas {{ $gym->status === 'active' ? 'fa-pause' : 'fa-play' }}"></i>
                                     </button>
                                 </form>
-                                <form method="POST" action="{{ route('platform.tenants.destroy', $gym) }}"
+
+                                <form method="POST"
+                                    action="{{ route('platform.tenants.destroy', $gym) }}"
                                     onsubmit="return confirm('PERMANENTLY delete this gym and its entire database? This cannot be undone.');">
-                                    @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete gym" aria-label="Delete gym">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="btn btn-sm btn-icon btn-outline-danger"
+                                        data-tooltip="Delete gym"
+                                        aria-label="Delete gym">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>
+
                             </div>
                         </td>
                     </tr>
+
                 @empty
-                    <tr><td colspan="5" class="text-center text-muted py-4">No gyms yet. Create your first gym to provision an isolated database.</td></tr>
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No gyms yet. Create your first gym to provision an isolated database.
+                        </td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-    {{ $gyms->links() }}
+
+    <div class="mt-3">
+        {{ $gyms->links() }}
+    </div>
 </div>
+
+@push('scripts')
+<script>
+(function () {
+    const el = document.getElementById('gymStatusChart');
+
+    if (!el || !window.Chart) return;
+
+    const active = Number({!! json_encode((int) $activeGyms) !!});
+    const suspended = Number({!! json_encode((int) $suspendedGyms) !!});
+    const hasData = (active + suspended) > 0;
+
+    new Chart(el, {
+        type: 'doughnut',
+
+        data: {
+            labels: hasData
+                ? ['Active', 'Suspended']
+                : ['No data'],
+
+            datasets: [{
+                data: hasData
+                    ? [active, suspended]
+                    : [1],
+
+                backgroundColor: hasData
+                    ? ['#10b981', '#ef4444']
+                    : ['#9aa3b5'],
+
+                borderWidth: 0,
+                hoverOffset: 3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '76%',
+            radius: '95%',
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    enabled: hasData
+                }
+            }
+        }
+    });
+})();
+</script>
+@endpush
 
 @endsection

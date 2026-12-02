@@ -35,7 +35,7 @@ class SecurityHeaders
     {
         $scripts = "'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
         $styles = "'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
-        $connect = "'self' http://localhost:11434";
+        $connect = "'self' http://localhost:11434 https://cdn.jsdelivr.net https://*.jsdelivr.net";
 
         if (! app()->isProduction()) {
             // Allow Vite dev-server HMR + its inline preamble.
