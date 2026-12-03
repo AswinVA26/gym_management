@@ -41,9 +41,14 @@
                                     <i class="fas fa-eye"></i>
                                 </a>
                                 @if($membership->status === 'active')
-                                    <form method="POST" action="{{ route('app.memberships.cancel', $membership) }}">
+                                    <form method="POST" action="{{ route('app.memberships.cancel', $membership) }}"
+                                        data-confirm="Cancel the {{ $membership->plan?->plan_name }} membership for {{ $membership->member->name }}?"
+                                        data-confirm-title="Cancel membership?"
+                                        data-confirm-confirm="Cancel membership"
+                                        data-confirm-variant="warning"
+                                        data-confirm-icon="fa-ban">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Cancel membership" aria-label="Cancel membership" onclick="return confirm('Cancel this membership?');">
+                                        <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Cancel membership" aria-label="Cancel membership">
                                             <i class="fas fa-ban"></i>
                                         </button>
                                     </form>

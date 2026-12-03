@@ -49,7 +49,12 @@
                                 <a href="{{ route('app.attendance.edit', $record) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit attendance" aria-label="Edit attendance">
                                     <i class="fas fa-pen"></i>
                                 </a>
-                                <form method="POST" action="{{ route('app.attendance.destroy', $record) }}" onsubmit="return confirm('Remove this record?');">
+                                <form method="POST" action="{{ route('app.attendance.destroy', $record) }}"
+                                    data-confirm="Remove this attendance record for {{ $record->member->name }}?"
+                                    data-confirm-title="Delete attendance record?"
+                                    data-confirm-confirm="Delete record"
+                                    data-confirm-variant="danger"
+                                    data-confirm-icon="fa-trash">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete record" aria-label="Delete record">
                                         <i class="fas fa-trash"></i>

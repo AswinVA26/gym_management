@@ -1546,6 +1546,122 @@ html[data-bs-theme="dark"] .auth-page {
     .gh-list-item { align-items: flex-start; }
 }
 
+@keyframes gh-confirm-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.72);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gh-confirm-modal .modal-dialog {
+    max-width: 430px;
+}
+
+.gh-confirm-modal .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--gh-border);
+    border-radius: var(--gh-radius-lg);
+    background: var(--gh-surface);
+    box-shadow: var(--gh-shadow-lg);
+}
+
+.gh-confirm-body {
+    padding: 30px 28px 22px;
+    text-align: center;
+}
+
+.gh-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto;
+    border-radius: 50%;
+    font-size: 1.75rem;
+    animation: gh-confirm-pop 280ms var(--gh-ease-out) both;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.gh-confirm-icon.is-danger {
+    color: var(--gh-danger);
+    background: color-mix(in srgb, var(--gh-danger) 12%, transparent);
+}
+
+.gh-confirm-icon.is-warning {
+    color: var(--gh-warning);
+    background: color-mix(in srgb, var(--gh-warning) 14%, transparent);
+}
+
+.gh-confirm-icon.is-success {
+    color: var(--gh-success);
+    background: color-mix(in srgb, var(--gh-success) 13%, transparent);
+}
+
+.gh-confirm-icon.is-primary {
+    color: var(--gh-brand);
+    background: color-mix(in srgb, var(--gh-brand) 12%, transparent);
+}
+
+.gh-confirm-title {
+    margin: 16px 0 8px;
+    color: var(--gh-text);
+    font-size: 1.2rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.gh-confirm-message {
+    max-width: 34ch;
+    margin: 0 auto;
+    color: var(--gh-muted);
+    font-size: 0.9rem;
+}
+
+.gh-confirm-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--gh-border);
+    border-radius: var(--gh-radius-sm);
+    background: var(--gh-surface-2);
+    color: var(--gh-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.gh-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 28px 28px;
+}
+
+.gh-confirm-actions .btn {
+    padding: 0.65rem 1rem;
+}
+
+@media (max-width: 420px) {
+    .gh-confirm-body {
+        padding: 26px 20px 18px;
+    }
+
+    .gh-confirm-actions {
+        grid-template-columns: 1fr;
+        padding: 0 20px 22px;
+    }
+
+    .gh-confirm-actions .btn:first-child {
+        order: 2;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

@@ -265,7 +265,12 @@
                             <div class="action-group justify-content-end">
 
                                 @if($gym->isPending())
-                                    <form method="POST" action="{{ route('platform.tenants.approve', $gym) }}">
+                                    <form method="POST" action="{{ route('platform.tenants.approve', $gym) }}"
+                                        data-confirm="Approve {{ $gym->name }}? The gym will become active and its free trial will end."
+                                        data-confirm-title="Approve gym?"
+                                        data-confirm-confirm="Approve gym"
+                                        data-confirm-variant="success"
+                                        data-confirm-icon="fa-circle-check">
                                         @csrf
                                         <button type="submit"
                                             class="btn btn-sm btn-icon btn-success"
@@ -276,7 +281,12 @@
                                     </form>
                                 @else
                                     @if($gym->isActive())
-                                        <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}">
+                                        <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}"
+                                            data-confirm="Open the {{ $gym->name }} workspace in platform admin mode?"
+                                            data-confirm-title="Manage gym?"
+                                            data-confirm-confirm="Open workspace"
+                                            data-confirm-variant="primary"
+                                            data-confirm-icon="fa-eye">
                                             @csrf
                                             <button type="submit"
                                                 class="btn btn-sm btn-icon btn-primary"
@@ -287,7 +297,12 @@
                                         </form>
                                     @endif
 
-                                    <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}">
+                                    <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}"
+                                        data-confirm="{{ $gym->isActive() ? 'Suspend '.$gym->name.'? Staff will lose access until the gym is reactivated.' : 'Activate '.$gym->name.' and restore staff access?' }}"
+                                        data-confirm-title="{{ $gym->isActive() ? 'Suspend gym?' : 'Activate gym?' }}"
+                                        data-confirm-confirm="{{ $gym->isActive() ? 'Suspend gym' : 'Activate gym' }}"
+                                        data-confirm-variant="{{ $gym->isActive() ? 'warning' : 'success' }}"
+                                        data-confirm-icon="{{ $gym->isActive() ? 'fa-pause' : 'fa-play' }}">
                                         @csrf
                                         <button type="submit"
                                             class="btn btn-sm btn-icon btn-outline-warning"
@@ -307,7 +322,11 @@
 
                                 <form method="POST"
                                     action="{{ route('platform.tenants.destroy', $gym) }}"
-                                    onsubmit="return confirm('PERMANENTLY delete this gym and its entire database? This cannot be undone.');">
+                                    data-confirm="Permanently delete {{ $gym->name }} and its entire database? This cannot be undone."
+                                    data-confirm-title="Delete gym permanently?"
+                                    data-confirm-confirm="Delete gym"
+                                    data-confirm-variant="danger"
+                                    data-confirm-icon="fa-trash">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

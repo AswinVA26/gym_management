@@ -31,7 +31,12 @@
                     <a href="{{ route('app.plans.edit', $plan) }}" class="btn btn-sm btn-icon btn-outline-secondary" data-tooltip="Edit plan" aria-label="Edit plan">
                         <i class="fas fa-pen"></i>
                     </a>
-                    <form method="POST" action="{{ route('app.plans.destroy', $plan) }}" class="ms-auto" onsubmit="return confirm('Delete this plan?');">
+                    <form method="POST" action="{{ route('app.plans.destroy', $plan) }}" class="ms-auto"
+                        data-confirm="Delete {{ $plan->plan_name }}? Existing memberships will keep their plan history."
+                        data-confirm-title="Delete plan?"
+                        data-confirm-confirm="Delete plan"
+                        data-confirm-variant="danger"
+                        data-confirm-icon="fa-trash">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete plan" aria-label="Delete plan">
                             <i class="fas fa-trash"></i>

@@ -45,7 +45,11 @@
                                     <i class="fas fa-pen"></i>
                                 </a>
                                 <form method="POST" action="{{ route('app.members.destroy', $member) }}"
-                                    onsubmit="return confirm('Delete this member and all their records?');">
+                                    data-confirm="Delete {{ $member->name }} and all related memberships, payments, and attendance? This cannot be undone."
+                                    data-confirm-title="Delete member?"
+                                    data-confirm-confirm="Delete member"
+                                    data-confirm-variant="danger"
+                                    data-confirm-icon="fa-trash">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete member" aria-label="Delete member">
                                         <i class="fas fa-trash"></i>

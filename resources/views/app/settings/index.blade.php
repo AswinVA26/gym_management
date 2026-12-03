@@ -62,7 +62,11 @@
                                                 <i class="fas fa-pen"></i>
                                             </button>
                                             <form method="POST" action="{{ route('app.settings.staff.destroy', $staffUser) }}"
-                                                onsubmit="return confirm('Remove this staff account?');">
+                                                data-confirm="Remove {{ $staffUser->name }}'s staff account? They will lose access to this gym."
+                                                data-confirm-title="Remove staff account?"
+                                                data-confirm-confirm="Remove account"
+                                                data-confirm-variant="danger"
+                                                data-confirm-icon="fa-user-minus">
                                                 @csrf @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-icon btn-outline-danger"
                                                     data-tooltip="Remove {{ $staffUser->name }}" aria-label="Remove {{ $staffUser->name }}">

@@ -49,7 +49,12 @@
                                 <td>{{ ucfirst($payment->method) }}</td>
                                 <td>₹{{ number_format($payment->amount, 2) }}</td>
                                 <td class="text-end">
-                                    <form method="POST" action="{{ route('app.payments.destroy', $payment) }}" onsubmit="return confirm('Remove payment?');">
+                                    <form method="POST" action="{{ route('app.payments.destroy', $payment) }}"
+                                        data-confirm="Remove the {{ number_format($payment->amount, 2) }} payment from {{ $membership->member->name }}?"
+                                        data-confirm-title="Delete payment?"
+                                        data-confirm-confirm="Delete payment"
+                                        data-confirm-variant="danger"
+                                        data-confirm-icon="fa-trash">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" data-tooltip="Delete payment" aria-label="Delete payment">
                                             <i class="fas fa-trash"></i>
