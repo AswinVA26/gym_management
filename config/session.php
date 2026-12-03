@@ -3,6 +3,11 @@
 use Illuminate\Support\Str;
 
 $onVercel = (bool) env('VERCEL');
+$sessionDriver = trim((string) env('SESSION_DRIVER')) ?: 'database';
+
+if ($onVercel) {
+    $sessionDriver = env('DB_CONNECTION') === 'sqlite' ? 'cookie' : 'database';
+}
 
 return [
 
@@ -20,7 +25,7 @@ return [
     |
     */
 
-    'driver' => $onVercel ? 'cookie' : (trim((string) env('SESSION_DRIVER')) ?: 'database'),
+    'driver' => $sessionDriver,
 
     /*
     |--------------------------------------------------------------------------
