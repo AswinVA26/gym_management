@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Str;
 
+$onVercel = (bool) env('VERCEL');
+
 return [
 
     /*
@@ -18,7 +20,7 @@ return [
     |
     */
 
-    'driver' => trim((string) env('SESSION_DRIVER')) ?: 'database',
+    'driver' => $onVercel ? 'cookie' : (trim((string) env('SESSION_DRIVER')) ?: 'database'),
 
     /*
     |--------------------------------------------------------------------------

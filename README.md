@@ -26,7 +26,7 @@ Add these to the Vercel project (dashboard → Settings → Environment Variable
 | `DB_CONNECTION` | `sqlite` (ephemeral) or `mysql` for a durable external database |
 | `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | Required when `DB_CONNECTION=mysql` |
 | `MYSQL_ATTR_SSL_CA` | `/etc/ssl/certs/ca-certificates.crt` when using TiDB Cloud |
-| `SESSION_DRIVER` | `database` |
+| `SESSION_DRIVER` | Forced to `cookie` on Vercel so logins survive container instances and restarts |
 | `CACHE_STORE` | `database` |
 | `QUEUE_CONNECTION` | `sync` |
 | `LOG_CHANNEL` | `stderr` |
@@ -47,6 +47,7 @@ For Git integration, import the repo in Vercel and keep `vercel.json` at the pro
 ### Notes
 
 - Vercel container filesystems are **not durable**: the SQLite platform database and per-gym tenant files are recreated on each deploy (migrate + super-admin seed run on boot). For durable data at no cost, use [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/) (MySQL-compatible free quota, no credit card): create a cluster, set `DB_CONNECTION=mysql`, `DB_PORT=4000`, the host/user/password/database from the Connect dialog, and `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt`. Tenant `gym_*` databases are created on the same cluster. Move uploads to Vercel Blob and run migrations in CI for production.
+- Vercel runs the container on ephemeral instances, so sessions are stored in an encrypted cookie instead of the local filesystem or per-instance database. Keep `APP_KEY` stable; the login cookie is encrypted with it. Local development still uses `SESSION_DRIVER` from `.env`.
 - No background queue worker runs on Vercel; jobs execute in-request (`QUEUE_CONNECTION=sync`).
 
 ## About Laravel

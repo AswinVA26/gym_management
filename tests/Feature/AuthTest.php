@@ -59,6 +59,34 @@ class AuthTest extends TestCase
         $this->get(route('app.dashboard'))->assertOk();
     }
 
+    public function test_login_without_remember_persists_with_cookie_sessions(): void
+    {
+        config(['session.driver' => 'cookie']);
+
+        $tenant = $this->provisionGym();
+        $this->gymAdminFor($tenant)->forceFill(['email' => 'head@example.com'])->save();
+
+        $response = $this->post(route('login.attempt'), [
+            'email' => 'head@example.com',
+            'password' => 'password',
+        ])->assertRedirect(route('home'));
+
+        $this->assertAuthenticated();
+        $this->assertNotNull($response->getCookie(config('session.cookie'), false));
+
+        $cookies = collect($response->headers->getCookies())
+            ->mapWithKeys(fn ($cookie) => [$cookie->getName() => $cookie->getValue()])
+            ->all();
+
+        $this->assertArrayNotHasKey(auth()->guard()->getRecallerName(), $cookies);
+
+        $this->withUnencryptedCookies($cookies)
+            ->get(route('app.dashboard'))
+            ->assertOk();
+
+        $this->assertAuthenticated();
+    }
+
     public function test_suspended_staff_cannot_login(): void
     {
         $tenant = $this->provisionGym();
