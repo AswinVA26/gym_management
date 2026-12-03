@@ -12,14 +12,31 @@
 @endphp
 
 <style>
-    /* Compact KPI Cards */
+    /* Bento KPI Grid */
+    .gh-bento-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 124px;
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--gh-border);
+        border-radius: var(--gh-radius-lg);
+        background: var(--gh-surface-2);
+        box-shadow: var(--gh-shadow-sm);
+    }
+
+    .gh-bento-tile {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--gh-border);
+        border-radius: var(--gh-radius);
+        background: var(--gh-surface);
+    }
+
     .gh-kpi-card {
-        height: 145px;
-        padding: 14px 16px;
         display: flex;
         flex-direction: column;
-        margin-bottom: 0;
-        overflow: hidden;
+        padding: 16px;
     }
 
     .gh-kpi-card .gh-kpi-top {
@@ -29,27 +46,34 @@
     }
 
     .gh-kpi-card .gh-kpi-val {
-        font-size: 27px;
-        font-weight: 700;
-        line-height: 1.2;
-        margin-top: 12px;
+        font-size: 28px;
+        font-weight: 750;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
     }
 
     .gh-kpi-card .gh-kpi-meta {
-        font-size: 12px;
-        color: var(--bs-secondary-color, #64748b);
         margin-top: auto;
+        font-size: 12px;
+        color: var(--gh-muted);
     }
 
-    /* Status Mix Doughnut */
+    /* Status Mix Feature Tile */
+    .gh-bento-tile--feature {
+        grid-column: 3 / span 2;
+        grid-row: 1 / span 2;
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+    }
+
     .gh-status-chart {
         position: relative;
         width: 100%;
-        max-width: 110px;
-        height: 85px;
-        margin: auto;
+        max-width: 210px;
+        min-height: 130px;
+        margin: 6px auto;
         flex: 1;
-        min-height: 0;
     }
 
     .gh-status-chart canvas {
@@ -68,19 +92,79 @@
     }
 
     .gh-chart-number {
-        font-size: 17px;
-        font-weight: 700;
+        font-size: 24px;
+        font-weight: 750;
         line-height: 1.2;
+        letter-spacing: -0.03em;
     }
 
     .gh-chart-label {
-        font-size: 9px;
-        color: var(--bs-secondary-color, #64748b);
+        font-size: 10px;
+        color: var(--gh-muted);
+    }
+
+    .gh-status-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+        margin-top: 8px;
+        color: var(--gh-muted);
+        font-size: 11px;
+    }
+
+    .gh-status-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .gh-status-legend-item strong {
+        color: var(--gh-text);
+        font-weight: 700;
+    }
+
+    .gh-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+
+    .gh-status-dot--active {
+        background: #10b981;
+    }
+
+    .gh-status-dot--pending {
+        background: #f59e0b;
+    }
+
+    .gh-status-dot--suspended {
+        background: #ef4444;
+    }
+
+    @media (max-width: 991.98px) {
+        .gh-bento-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 120px;
+        }
+
+        .gh-bento-tile--feature {
+            grid-column: 1 / -1;
+            grid-row: auto;
+            min-height: 250px;
+        }
     }
 
     @media (max-width: 575.98px) {
-        .gh-kpi-card {
-            height: 135px;
+        .gh-bento-grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-auto-rows: 112px;
+            gap: 8px;
+            padding: 8px;
+        }
+
+        .gh-bento-tile--feature {
+            min-height: 240px;
         }
     }
 </style>
@@ -102,103 +186,108 @@
     </div>
 </div>
 
-<!-- KPI Cards -->
-<div class="row g-3 mb-4">
+<!-- Bento KPI Grid -->
+<div class="gh-bento-grid mb-4">
 
     <!-- Total Gyms -->
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="card gh-kpi-card">
-            <div class="gh-kpi-top">
-                <span class="gh-kpi-label">Total gyms</span>
-                <span class="gh-kpi-ic text-primary">
-                    <i class="fas fa-building"></i>
-                </span>
-            </div>
-
-            <div class="gh-kpi-val">
-                {{ number_format($totalGyms) }}
-            </div>
-
-            <div class="gh-kpi-meta">All registered tenants</div>
+    <div class="gh-bento-tile gh-kpi-card">
+        <div class="gh-kpi-top">
+            <span class="gh-kpi-label">Total gyms</span>
+            <span class="gh-kpi-ic text-primary">
+                <i class="fas fa-building"></i>
+            </span>
         </div>
+
+        <div class="gh-kpi-val">
+            {{ number_format($totalGyms) }}
+        </div>
+
+        <div class="gh-kpi-meta">All registered tenants</div>
     </div>
 
     <!-- Active Gyms -->
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="card gh-kpi-card">
-            <div class="gh-kpi-top">
-                <span class="gh-kpi-label">Active</span>
-                <span class="gh-kpi-ic text-success">
-                    <i class="fas fa-circle-check"></i>
-                </span>
-            </div>
-
-            <div class="gh-kpi-val text-success">
-                {{ number_format($activeGyms) }}
-            </div>
-
-            <div class="gh-kpi-meta">Approved and active</div>
+    <div class="gh-bento-tile gh-kpi-card">
+        <div class="gh-kpi-top">
+            <span class="gh-kpi-label">Active</span>
+            <span class="gh-kpi-ic text-success">
+                <i class="fas fa-circle-check"></i>
+            </span>
         </div>
+
+        <div class="gh-kpi-val text-success">
+            {{ number_format($activeGyms) }}
+        </div>
+
+        <div class="gh-kpi-meta">Approved and active</div>
     </div>
 
     <!-- Pending Gyms -->
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="card gh-kpi-card">
-            <div class="gh-kpi-top">
-                <span class="gh-kpi-label">Pending</span>
-                <span class="gh-kpi-ic text-warning">
-                    <i class="fas fa-hourglass-half"></i>
-                </span>
-            </div>
-
-            <div class="gh-kpi-val text-warning">
-                {{ number_format($pendingGyms) }}
-            </div>
-
-            <div class="gh-kpi-meta">Free trials awaiting review</div>
+    <div class="gh-bento-tile gh-kpi-card">
+        <div class="gh-kpi-top">
+            <span class="gh-kpi-label">Pending</span>
+            <span class="gh-kpi-ic text-warning">
+                <i class="fas fa-hourglass-half"></i>
+            </span>
         </div>
+
+        <div class="gh-kpi-val text-warning">
+            {{ number_format($pendingGyms) }}
+        </div>
+
+        <div class="gh-kpi-meta">Free trials awaiting review</div>
     </div>
 
     <!-- Suspended Gyms -->
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="card gh-kpi-card">
-            <div class="gh-kpi-top">
-                <span class="gh-kpi-label">Suspended</span>
-                <span class="gh-kpi-ic text-danger">
-                    <i class="fas fa-ban"></i>
-                </span>
-            </div>
-
-            <div class="gh-kpi-val text-danger">
-                {{ number_format($suspendedGyms) }}
-            </div>
-
-            <div class="gh-kpi-meta">Access has been paused</div>
+    <div class="gh-bento-tile gh-kpi-card">
+        <div class="gh-kpi-top">
+            <span class="gh-kpi-label">Suspended</span>
+            <span class="gh-kpi-ic text-danger">
+                <i class="fas fa-ban"></i>
+            </span>
         </div>
+
+        <div class="gh-kpi-val text-danger">
+            {{ number_format($suspendedGyms) }}
+        </div>
+
+        <div class="gh-kpi-meta">Access has been paused</div>
     </div>
 
-    <!-- Status Mix -->
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="card gh-kpi-card">
-            <div class="gh-kpi-top">
-                <span class="gh-kpi-label">Status mix</span>
-                <span class="gh-kpi-ic text-primary">
-                    <i class="fas fa-chart-pie"></i>
+    <!-- Status Mix Feature -->
+    <div class="gh-bento-tile gh-bento-tile--feature">
+        <div class="gh-kpi-top">
+            <span class="gh-kpi-label">Status mix</span>
+            <span class="gh-kpi-ic text-primary">
+                <i class="fas fa-chart-pie"></i>
+            </span>
+        </div>
+
+        <div class="gh-status-chart">
+            <canvas id="gymStatusChart"
+                aria-label="Gym status chart"
+                role="img"></canvas>
+
+            <div class="gh-chart-center">
+                <span class="gh-chart-number">
+                    {{ number_format($statusTotal) }}
                 </span>
+                <span class="gh-chart-label">Total gyms</span>
             </div>
+        </div>
 
-            <div class="gh-status-chart">
-                <canvas id="gymStatusChart"
-                    aria-label="Gym status chart"
-                    role="img"></canvas>
-
-                <div class="gh-chart-center">
-                    <span class="gh-chart-number">
-                        {{ number_format($statusTotal) }}
-                    </span>
-                    <span class="gh-chart-label">Total gyms</span>
-                </div>
-            </div>
+        <div class="gh-status-legend">
+            <span class="gh-status-legend-item">
+                <span class="gh-status-dot gh-status-dot--active"></span>
+                Active <strong>{{ number_format($activeGyms) }}</strong>
+            </span>
+            <span class="gh-status-legend-item">
+                <span class="gh-status-dot gh-status-dot--pending"></span>
+                Pending <strong>{{ number_format($pendingGyms) }}</strong>
+            </span>
+            <span class="gh-status-legend-item">
+                <span class="gh-status-dot gh-status-dot--suspended"></span>
+                Suspended <strong>{{ number_format($suspendedGyms) }}</strong>
+            </span>
         </div>
     </div>
 
