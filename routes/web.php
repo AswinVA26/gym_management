@@ -9,6 +9,7 @@ use App\Http\Controllers\App\MembershipPlanController;
 use App\Http\Controllers\App\PaymentController;
 use App\Http\Controllers\App\SettingsController;
 use App\Http\Controllers\App\TrainerController;
+use App\Http\Controllers\Auth\GymRegistrationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
@@ -27,6 +28,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login')->name('login.attempt');
     Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:login')->name('register.attempt');
+    Route::post('/register/gym', [GymRegistrationController::class, 'register'])->middleware('throttle:login')->name('register.gym');
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
@@ -46,6 +48,7 @@ Route::prefix('platform')
         Route::get('tenants/{tenant}/edit', [TenantController::class, 'edit'])->name('tenants.edit');
         Route::put('tenants/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
         Route::delete('tenants/{tenant}', [TenantController::class, 'destroy'])->name('tenants.destroy');
+        Route::post('tenants/{tenant}/approve', [TenantController::class, 'approve'])->name('tenants.approve');
 
         Route::match(['get', 'post'], 'tenants/{tenant}/switch', [TenantController::class, 'switchTo'])->name('tenants.switch');
         Route::post('tenants/{tenant}/toggle', [TenantController::class, 'toggle'])->name('tenants.toggle');

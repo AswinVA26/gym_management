@@ -51,6 +51,12 @@ class TenantService
     {
         $slug = Str::lower((string) Str::slug((string) $attributes['slug'], ''));
         $dbName = $this->databaseName($slug);
+        $status = $attributes['status'] ?? Tenant::STATUS_ACTIVE;
+        $trialEndsAt = $attributes['trial_ends_at'] ?? null;
+
+        if ($status === Tenant::STATUS_PENDING && $trialEndsAt === null) {
+            $trialEndsAt = now()->addDays(Tenant::TRIAL_DAYS);
+        }
 
         $tenant = new Tenant([
             'name' => $attributes['name'],
@@ -62,7 +68,8 @@ class TenantService
             'db_username' => $attributes['db_username'] ?? null ?: null,
             'db_password' => $attributes['db_password'] ?? null ?: null,
             'settings' => $attributes['settings'] ?? null,
-            'status' => $attributes['status'] ?? 'active',
+            'status' => $status,
+            'trial_ends_at' => $trialEndsAt,
         ]);
 
         $previousTimeLimit = (int) ini_get('max_execution_time');

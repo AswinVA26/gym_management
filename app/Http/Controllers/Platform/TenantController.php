@@ -19,7 +19,14 @@ class TenantController extends Controller
     {
         $gyms = Tenant::withCount('users')->latest()->paginate(20);
 
-        return view('platform.tenants.index', compact('gyms'));
+        $stats = [
+            'total' => Tenant::count(),
+            'active' => Tenant::where('status', Tenant::STATUS_ACTIVE)->count(),
+            'pending' => Tenant::where('status', Tenant::STATUS_PENDING)->count(),
+            'suspended' => Tenant::where('status', Tenant::STATUS_SUSPENDED)->count(),
+        ];
+
+        return view('platform.tenants.index', compact('gyms', 'stats'));
     }
 
     public function create()
@@ -33,7 +40,7 @@ class TenantController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:32', 'unique:tenants,slug'],
             'domain' => ['nullable', 'string', 'max:255', 'unique:tenants,domain'],
-            'status' => ['required', 'in:active,suspended'],
+            'status' => ['required', 'in:pending,active,suspended'],
             'admin_name' => ['nullable', 'string', 'max:255', 'required_with:admin_email'],
             'admin_email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
             'admin_password' => ['nullable', 'string', 'min:10', 'required_with:admin_email'],
@@ -54,7 +61,9 @@ class TenantController extends Controller
             $admin->save();
         }
 
-        $message = "Gym \"{$tenant->name}\" provisioned with its own isolated database.";
+        $message = $tenant->isPending()
+            ? "Gym \"{$tenant->name}\" provisioned on a free trial until {$tenant->trial_ends_at->format('M j, Y')}."
+            : "Gym \"{$tenant->name}\" provisioned with its own isolated database.";
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -78,14 +87,37 @@ class TenantController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'domain' => ['nullable', 'string', 'max:255', 'unique:tenants,domain,'.$tenant->id],
-            'status' => ['required', 'in:active,suspended'],
+            'status' => ['required', 'in:pending,active,suspended'],
         ]);
+
+        if ($data['status'] === Tenant::STATUS_PENDING
+            && ($tenant->status !== Tenant::STATUS_PENDING || $tenant->trial_ends_at === null)) {
+            $data['trial_ends_at'] = now()->addDays(Tenant::TRIAL_DAYS);
+        }
+
+        if ($data['status'] === Tenant::STATUS_ACTIVE) {
+            $data['trial_ends_at'] = null;
+        }
 
         $tenant->update($data);
 
         return redirect()
             ->route('platform.tenants.index')
             ->with('flash_success', 'Gym settings updated.');
+    }
+
+    public function approve(Tenant $tenant)
+    {
+        $tenant->update([
+            'status' => Tenant::STATUS_ACTIVE,
+            'trial_ends_at' => null,
+        ]);
+
+        session()->forget('tenant_override');
+
+        return redirect()
+            ->route('platform.tenants.index')
+            ->with('flash_success', "Gym \"{$tenant->name}\" is approved and active.");
     }
 
     public function destroy(Tenant $tenant)
@@ -100,7 +132,7 @@ class TenantController extends Controller
 
     public function switchTo(Request $request, Tenant $tenant)
     {
-        abort_unless($tenant->isActive(), 403, 'This gym is suspended.');
+        abort_if($tenant->isSuspended(), 403, 'This gym is suspended.');
 
         $request->session()->put('tenant_override', $tenant->id);
         $request->session()->save();
@@ -118,7 +150,10 @@ class TenantController extends Controller
 
     public function toggle(Tenant $tenant)
     {
-        $tenant->update(['status' => $tenant->isActive() ? 'suspended' : 'active']);
+        $tenant->update([
+            'status' => $tenant->isActive() ? Tenant::STATUS_SUSPENDED : Tenant::STATUS_ACTIVE,
+            'trial_ends_at' => null,
+        ]);
 
         session()->forget('tenant_override');
 

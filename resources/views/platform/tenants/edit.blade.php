@@ -23,9 +23,23 @@
                 <label class="form-label">Status</label>
                 <select name="status" class="form-select">
                     <option value="active" @selected(old('status', $tenant->status) === 'active')>Active</option>
+                    <option value="pending" @selected(old('status', $tenant->status) === 'pending')>Pending (free trial)</option>
                     <option value="suspended" @selected(old('status', $tenant->status) === 'suspended')>Suspended</option>
                 </select>
             </div>
+            @if($tenant->isPending())
+                <div class="col-md-6">
+                    <label class="form-label">Free trial</label>
+                    <div class="form-control-plaintext">
+                        @if($tenant->hasTrialExpired())
+                            <span class="text-danger">Ended {{ $tenant->trial_ends_at?->format('M j, Y') }}</span>
+                        @else
+                            Ends {{ $tenant->trial_ends_at?->format('M j, Y') }}
+                            ({{ $tenant->trialDaysLeft() }}d left)
+                        @endif
+                    </div>
+                </div>
+            @endif
             <div class="col-12">
                 <div class="alert alert-light small mb-0">
                     <i class="fas fa-database me-1"></i>

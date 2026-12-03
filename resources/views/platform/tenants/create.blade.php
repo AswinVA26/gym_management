@@ -29,6 +29,7 @@
                 <label class="form-label" for="gym-status">Status</label>
                 <select id="gym-status" name="status" class="form-select">
                     <option value="active" @selected(old('status', 'active') === 'active')>Active</option>
+                    <option value="pending" @selected(old('status') === 'pending')>Pending (7-day free trial)</option>
                     <option value="suspended" @selected(old('status') === 'suspended')>Suspended</option>
                 </select>
             </div>

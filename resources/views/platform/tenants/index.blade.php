@@ -4,10 +4,11 @@
 @section('content')
 
 @php
-    $totalGyms = $gyms->total();
-    $activeGyms = $gyms->where('status', 'active')->count();
-    $suspendedGyms = $gyms->where('status', 'suspended')->count();
-    $statusTotal = $activeGyms + $suspendedGyms;
+    $totalGyms = $stats['total'];
+    $activeGyms = $stats['active'];
+    $pendingGyms = $stats['pending'];
+    $suspendedGyms = $stats['suspended'];
+    $statusTotal = $activeGyms + $pendingGyms + $suspendedGyms;
 @endphp
 
 <style>
@@ -105,7 +106,7 @@
 <div class="row g-3 mb-4">
 
     <!-- Total Gyms -->
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-12 col-sm-6 col-lg">
         <div class="card gh-kpi-card">
             <div class="gh-kpi-top">
                 <span class="gh-kpi-label">Total gyms</span>
@@ -123,7 +124,7 @@
     </div>
 
     <!-- Active Gyms -->
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-12 col-sm-6 col-lg">
         <div class="card gh-kpi-card">
             <div class="gh-kpi-top">
                 <span class="gh-kpi-label">Active</span>
@@ -136,12 +137,30 @@
                 {{ number_format($activeGyms) }}
             </div>
 
-            <div class="gh-kpi-meta">On this page</div>
+            <div class="gh-kpi-meta">Approved and active</div>
+        </div>
+    </div>
+
+    <!-- Pending Gyms -->
+    <div class="col-12 col-sm-6 col-lg">
+        <div class="card gh-kpi-card">
+            <div class="gh-kpi-top">
+                <span class="gh-kpi-label">Pending</span>
+                <span class="gh-kpi-ic text-warning">
+                    <i class="fas fa-hourglass-half"></i>
+                </span>
+            </div>
+
+            <div class="gh-kpi-val text-warning">
+                {{ number_format($pendingGyms) }}
+            </div>
+
+            <div class="gh-kpi-meta">Free trials awaiting review</div>
         </div>
     </div>
 
     <!-- Suspended Gyms -->
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-12 col-sm-6 col-lg">
         <div class="card gh-kpi-card">
             <div class="gh-kpi-top">
                 <span class="gh-kpi-label">Suspended</span>
@@ -154,12 +173,12 @@
                 {{ number_format($suspendedGyms) }}
             </div>
 
-            <div class="gh-kpi-meta">On this page</div>
+            <div class="gh-kpi-meta">Access has been paused</div>
         </div>
     </div>
 
     <!-- Status Mix -->
-    <div class="col-12 col-sm-6 col-lg-3">
+    <div class="col-12 col-sm-6 col-lg">
         <div class="card gh-kpi-card">
             <div class="gh-kpi-top">
                 <span class="gh-kpi-label">Status mix</span>
@@ -225,22 +244,56 @@
                         <td>{{ $gym->users_count }}</td>
 
                         <td>
-                            <span class="badge bg-{{ $gym->status === 'active' ? 'success' : 'danger' }}">
-                                {{ ucfirst($gym->status) }}
+                            <span class="badge bg-{{ $gym->statusBadgeClass() }}">
+                                {{ $gym->statusLabel() }}
                             </span>
+                            @if($gym->isPending())
+                                <div class="text-muted small mt-1">
+                                    @if($gym->hasTrialExpired())
+                                        <span class="text-danger">
+                                            Trial ended {{ $gym->trial_ends_at?->format('M j, Y') }}
+                                        </span>
+                                    @else
+                                        Trial ends {{ $gym->trial_ends_at?->format('M j, Y') }}
+                                        ({{ $gym->trialDaysLeft() }}d left)
+                                    @endif
+                                </div>
+                            @endif
                         </td>
 
                         <td class="text-end">
                             <div class="action-group justify-content-end">
 
-                                @if($gym->status === 'active')
-                                    <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}">
+                                @if($gym->isPending())
+                                    <form method="POST" action="{{ route('platform.tenants.approve', $gym) }}">
                                         @csrf
                                         <button type="submit"
-                                            class="btn btn-sm btn-icon btn-primary"
-                                            data-tooltip="Manage gym"
-                                            aria-label="Manage gym">
-                                            <i class="fas fa-eye"></i>
+                                            class="btn btn-sm btn-icon btn-success"
+                                            data-tooltip="Approve gym"
+                                            aria-label="Approve gym">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </form>
+                                @else
+                                    @if($gym->isActive())
+                                        <form method="POST" action="{{ route('platform.tenants.switch', $gym) }}">
+                                            @csrf
+                                            <button type="submit"
+                                                class="btn btn-sm btn-icon btn-primary"
+                                                data-tooltip="Manage gym"
+                                                aria-label="Manage gym">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </form>
+                                    @endif
+
+                                    <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}">
+                                        @csrf
+                                        <button type="submit"
+                                            class="btn btn-sm btn-icon btn-outline-warning"
+                                            data-tooltip="{{ $gym->isActive() ? 'Suspend gym' : 'Activate gym' }}"
+                                            aria-label="{{ $gym->isActive() ? 'Suspend gym' : 'Activate gym' }}">
+                                            <i class="fas {{ $gym->isActive() ? 'fa-pause' : 'fa-play' }}"></i>
                                         </button>
                                     </form>
                                 @endif
@@ -251,16 +304,6 @@
                                     aria-label="Edit gym">
                                     <i class="fas fa-pen"></i>
                                 </a>
-
-                                <form method="POST" action="{{ route('platform.tenants.toggle', $gym) }}">
-                                    @csrf
-                                    <button type="submit"
-                                        class="btn btn-sm btn-icon btn-outline-warning"
-                                        data-tooltip="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}"
-                                        aria-label="{{ $gym->status === 'active' ? 'Suspend gym' : 'Activate gym' }}">
-                                        <i class="fas {{ $gym->status === 'active' ? 'fa-pause' : 'fa-play' }}"></i>
-                                    </button>
-                                </form>
 
                                 <form method="POST"
                                     action="{{ route('platform.tenants.destroy', $gym) }}"
@@ -303,24 +346,25 @@
     if (!el || !window.Chart) return;
 
     const active = Number({!! json_encode((int) $activeGyms) !!});
+    const pending = Number({!! json_encode((int) $pendingGyms) !!});
     const suspended = Number({!! json_encode((int) $suspendedGyms) !!});
-    const hasData = (active + suspended) > 0;
+    const hasData = (active + pending + suspended) > 0;
 
     new Chart(el, {
         type: 'doughnut',
 
         data: {
             labels: hasData
-                ? ['Active', 'Suspended']
+                ? ['Active', 'Pending', 'Suspended']
                 : ['No data'],
 
             datasets: [{
                 data: hasData
-                    ? [active, suspended]
+                    ? [active, pending, suspended]
                     : [1],
 
                 backgroundColor: hasData
-                    ? ['#10b981', '#ef4444']
+                    ? ['#10b981', '#f59e0b', '#ef4444']
                     : ['#9aa3b5'],
 
                 borderWidth: 0,

@@ -136,6 +136,23 @@
 
     @include('partials.flash')
 
+    @php $activeTenant = app(\App\Services\TenantManager::class)->get(); @endphp
+    @if($activeTenant && $activeTenant->isPending())
+        <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+            <i class="fas fa-hourglass-half mt-1"></i>
+            <div>
+                @if($activeTenant->hasTrialExpired())
+                    <strong>Your free trial ended on {{ $activeTenant->trial_ends_at?->format('M j, Y') }}.</strong>
+                    A platform admin must approve this gym before you can continue using the workspace.
+                @else
+                    <strong>Free trial: {{ $activeTenant->trialDaysLeft() }} {{ \Illuminate\Support\Str::plural('day', $activeTenant->trialDaysLeft()) }} left.</strong>
+                    Trial ends {{ $activeTenant->trial_ends_at?->format('M j, Y') }}. A platform admin will review
+                    {{ $activeTenant->name }} and can approve it at any time.
+                @endif
+            </div>
+        </div>
+    @endif
+
     @yield('content')
 </div>
 

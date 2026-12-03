@@ -38,11 +38,16 @@ class TenantSetup
             $tenant = $user->tenant;
             $tenant = $tenant instanceof Tenant ? $tenant : Tenant::find($user->tenant_id);
 
-            if ($tenant === null || $tenant->isSuspended()) {
+            if ($tenant === null || ! $tenant->canAccess()) {
+                $message = $tenant?->isSuspended()
+                    ? 'Your gym account is suspended. Contact the platform administrator.'
+                    : 'Your gym free trial has ended. The platform administrator must approve it before you can continue.';
+
                 auth()->logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
-                abort(403, 'Your gym account is no longer active.');
+
+                return redirect()->route('login')->withErrors(['email' => $message]);
             }
 
             $this->manager->set($tenant);
