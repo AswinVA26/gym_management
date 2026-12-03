@@ -7,10 +7,12 @@ use App\Models\User;
 use App\Services\AiService;
 use App\Services\TenantManager;
 use App\Services\TenantService;
+use App\Session\SingleCookieSessionHandler;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,6 +33,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Auth::provider('legacy-eloquent', fn ($app, array $config) => new LegacyUserProvider($app['hash'], $config['model']));
+
+        Session::extend('cookie', fn ($app) => new SingleCookieSessionHandler(
+            $app['cookie'],
+            $app['config']->get('session.lifetime'),
+            $app['config']->get('session.expire_on_close'),
+        ));
 
         $this->bootGates();
         $this->bootRateLimiters();

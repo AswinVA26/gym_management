@@ -87,6 +87,45 @@ class AuthTest extends TestCase
         $this->assertAuthenticated();
     }
 
+    public function test_cookie_sessions_do_not_accumulate_data_cookies(): void
+    {
+        config(['session.driver' => 'cookie']);
+
+        $tenant = $this->provisionGym();
+        $this->gymAdminFor($tenant)->forceFill(['email' => 'head@example.com'])->save();
+
+        $jar = [];
+
+        $absorb = function ($response) use (&$jar) {
+            foreach ($response->headers->getCookies() as $cookie) {
+                if ($cookie->getExpiresTime() !== 0 && $cookie->getExpiresTime() < time()) {
+                    unset($jar[$cookie->getName()]);
+
+                    continue;
+                }
+
+                $jar[$cookie->getName()] = $cookie->getValue();
+            }
+        };
+
+        $absorb($this->get(route('login')));
+
+        $absorb($this->withUnencryptedCookies($jar)->post(route('login.attempt'), [
+            'email' => 'head@example.com',
+            'password' => 'password',
+        ])->assertRedirect(route('home')));
+
+        $absorb($this->withUnencryptedCookies($jar)->post(route('logout'))->assertRedirect(route('login')));
+        $absorb($this->withUnencryptedCookies($jar)->get(route('login')));
+
+        $absorb($this->withUnencryptedCookies($jar)->post(route('login.attempt'), [
+            'email' => 'head@example.com',
+            'password' => 'password',
+        ])->assertRedirect(route('home')));
+
+        $this->assertCount(1, array_filter(array_keys($jar), fn ($name) => str_ends_with($name, '-data')));
+    }
+
     public function test_suspended_staff_cannot_login(): void
     {
         $tenant = $this->provisionGym();
