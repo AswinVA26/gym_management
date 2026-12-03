@@ -1453,7 +1453,6 @@ html[data-bs-theme="dark"] .auth-page {
     gap: 6px;
 }
 .gh-kpi-card .gh-kpi-val {
-    margin: 6px 0 2px;
     text-align: center;
     font-size: clamp(1.35rem, 2.2vw, 1.9rem);
     line-height: 1.15;
