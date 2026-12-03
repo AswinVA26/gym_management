@@ -19,6 +19,8 @@ class GymRegistrationTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('I want to create a new gym')
+            ->assertSee('data-gym-signup-form', false)
+            ->assertSee('data-provision-overlay', false)
             ->assertSee('Create gym &amp; start free trial', false);
     }
 
@@ -50,6 +52,29 @@ class GymRegistrationTest extends TestCase
         $this->assertSame($tenant->id, $admin->tenant_id);
 
         $this->get(route('app.dashboard'))->assertOk();
+    }
+
+    public function test_ajax_gym_registration_returns_a_dashboard_redirect(): void
+    {
+        $this->makeSuperAdmin();
+
+        $this->postJson(route('register.gym'), [
+            'gym_owner_name' => 'Riley Owner',
+            'gym_owner_email' => 'ajax-riley@example.com',
+            'gym_password' => 'secretpass123',
+            'gym_password_confirmation' => 'secretpass123',
+            'gym_name' => 'Ajax Strength',
+            'gym_slug' => 'ajaxstrength',
+        ])->assertOk()->assertJson([
+            'redirect' => route('app.dashboard'),
+        ]);
+
+        $this->assertAuthenticated();
+
+        $tenant = Tenant::where('slug', 'ajaxstrength')->firstOrFail();
+        $this->tenantDatabasePaths[] = $tenant->db_name;
+
+        $this->assertSame(Tenant::STATUS_PENDING, $tenant->status);
     }
 
     public function test_platform_admin_can_approve_a_pending_gym_during_the_trial(): void
